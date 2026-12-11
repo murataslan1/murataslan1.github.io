@@ -52,9 +52,15 @@ ul.bullets li::marker{color:var(--mint)}
 .lawgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:4vw;align-items:stretch;flex:1;margin-top:1.5vh}
 .lawgrid .left{display:flex;flex-direction:column}
 .take{color:var(--mint);font-style:italic;font-weight:700;font-size:clamp(16px,1.6vw,23.5px);margin-top:auto;padding-top:3vh}
-.bleed{background:var(--amber-bg);border-radius:16px;padding:3.4vh 2vw;min-height:30vh;display:flex;flex-direction:column}
+.bleed{background:var(--amber-bg);border-radius:16px;padding:3.4vh 2vw;align-self:start;display:flex;flex-direction:column}
 .bleed .tag{color:var(--amber);font-weight:700;letter-spacing:.24em;font-size:clamp(9.5px,.9vw,12px)}
-.bleed p{color:var(--amber-text);font-size:clamp(14px,1.38vw,20px);line-height:1.6;margin:auto 0}
+.bleed p{color:var(--amber-text);font-size:clamp(14px,1.38vw,20px);line-height:1.6;margin:2.4vh 0 0}
+.frame{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;margin-top:1vh}
+.fcol{background:var(--panel);border-radius:16px;padding:3.4vh 1.8vw 3.6vh}
+.fcol .tag{color:var(--mint);font-weight:700;letter-spacing:.22em;font-size:clamp(9.5px,.9vw,12px)}
+.fcol h2{font-family:"Cambria","Caladea",Georgia,"Times New Roman",serif;font-size:clamp(26px,2.9vw,42px);line-height:1.05;margin:1.6vh 0 1.4vh;font-weight:800}
+.fcol b{display:block;font-size:clamp(14px,1.3vw,19px);margin-bottom:1.2vh}
+.fcol p{color:var(--muted);font-size:clamp(13px,1.1vw,16px);line-height:1.55;margin:0}
 .careergrid{display:grid;grid-template-columns:1fr 1fr;gap:4vw;flex:1;margin-top:1vh}
 .mini-kicker{color:var(--blue);letter-spacing:.24em;font-size:clamp(10px,.95vw,13px);font-weight:700;margin:0 0 2vh}
 .mintcard{background:var(--green-bg);border-radius:16px;padding:3.6vh 2.2vw;display:flex;flex-direction:column;align-self:start}
@@ -77,7 +83,7 @@ h1{text-wrap:balance;overflow-wrap:break-word}
 .bar{position:fixed;top:0;left:0;right:0;height:2px;background:var(--panel);z-index:40}
 .bar i{display:block;height:100%;width:0;background:var(--mint);transition:width .25s ease}
 @media (prefers-reduced-motion:reduce){.slide.active{animation:none}.bar i{transition:none}}
-@media (max-width:820px){.slide{padding:5vh 5vw 12vh}.laws{grid-template-columns:repeat(2,1fr)}.lawgrid{grid-template-columns:1fr;gap:2vh}.bleed{min-height:16vh}.statgrid{grid-template-columns:1fr}.statcard{min-height:auto}.steps{flex-wrap:wrap;row-gap:4vw}.step{width:28%}.arrow{display:none}.careergrid{grid-template-columns:1fr}.recap{max-width:100%}}
+@media (max-width:820px){.slide{padding:5vh 5vw 12vh}.laws{grid-template-columns:repeat(2,1fr)}.lawgrid{grid-template-columns:1fr;gap:2vh}.bleed{min-height:16vh}.statgrid{grid-template-columns:1fr}.statcard{min-height:auto}.steps{flex-wrap:wrap;row-gap:4vw}.step{width:28%}.arrow{display:none}.careergrid{grid-template-columns:1fr}.frame{grid-template-columns:1fr}.recap{max-width:100%}}
 @media print{nav{display:none}main{height:auto}body{overflow:visible}.slide{display:flex!important;position:relative;inset:auto;width:100vw;height:100vh;page-break-after:always}@page{size:1280px 720px;margin:0}}
 </style>
 </head>
@@ -103,9 +109,9 @@ h1{text-wrap:balance;overflow-wrap:break-word}
     <p class="kicker">WHY NOW</p><h1>The market moved from answers to outcomes.</h1>
     <div class="statgrid">
       <div class="statcard"><div class="statnum">56%</div><div class="statcap">of production deployments at Vercel are made by agents · Vercel, 2026</div></div>
-      <ul class="bullets "><li>“Agents have arrived” was last month's line. This month: the harness — Hugging Face built a workshop, AWS a talk.</li><li>20 of 43 sessions at AI Dev NYC named agents; OpenAI's deployment team shared lessons from hundreds of production deployments.</li><li>Agents in Microsoft 365 grew 15x in a year; 40% of $1B+ companies are scaling agents (Microsoft, McKinsey).</li><li>The question changed: not “what can models do?” but “can you run agents reliably?”</li></ul>
+      <ul class="bullets "><li>“Agents have arrived” was last month's line. This month LangChain named the next category: persistent agents — goal-driven, always-on, learning run over run.</li><li>20 of 43 sessions at AI Dev NYC named agents; OpenAI's deployment team shared lessons from hundreds of production deployments.</li><li>Agents in Microsoft 365 grew 15x in a year; 40% of $1B+ companies are scaling agents (Microsoft, McKinsey).</li><li>The question changed: not “what can models do?” but “can you run agents reliably — all night?”</li></ul>
     </div>
-    <p class="src">Sources: Vercel (2026) · Microsoft Work Trend Index 2026 · McKinsey State of AI 2026 · AI Dev NYC · Madrona IA40</p>
+    <p class="src">Sources: Vercel (2026) · Microsoft Work Trend Index 2026 · McKinsey State of AI 2026 · AI Dev NYC · LangChain (8 Dec 2026)</p>
     <div class="foot"><span>DevFest İstanbul 2026 — The Harness Is the Agent.</span><span>03</span></div>
   </section>
 <section class="slide">
@@ -116,70 +122,77 @@ h1{text-wrap:balance;overflow-wrap:break-word}
     <div class="foot"><span>DevFest İstanbul 2026 — The Harness Is the Agent.</span><span>04</span></div>
   </section>
 <section class="slide" id="s4">
-    <p class="kicker">THE SHIFT</p><h1>From chatbot to coworker: five moves.</h1>
-    <div class="chips"><span class="chip">2016–2024 · An assistant that talks</span><span class="chip new">2025–2026 · An agent that acts</span></div>
-    <div class="steps"><div class="step"><div class="circ">1</div><b>Plan</b><span>break the goal into steps</span></div><div class="arrow">→</div><div class="step"><div class="circ">2</div><b>Tools · MCP</b><span>call the right systems</span></div><div class="arrow">→</div><div class="step"><div class="circ">3</div><b>Act · Sandbox</b><span>work inside hard limits</span></div><div class="arrow">→</div><div class="step"><div class="circ">4</div><b>Verify · Evals</b><span>prove it before trust</span></div><div class="arrow">→</div><div class="step"><div class="circ">5</div><b>Loop</b><span>run, check, recover</span></div></div>
+    <p class="kicker">THE SHIFT</p><h1>From chatbot to persistent agent.</h1>
+    <div class="chips"><span class="chip">Chatbot · answers when asked</span><span class="chip new">Persistent agent · works toward a goal</span></div>
+    <div class="steps"><div class="step"><div class="circ">1</div><b>Goal</b><span>an outcome, not a task</span></div><div class="arrow">→</div><div class="step"><div class="circ">2</div><b>Always-on</b><span>wakes on events and schedules</span></div><div class="arrow">→</div><div class="step"><div class="circ">3</div><b>Tools · MCP</b><span>acts inside real systems</span></div><div class="arrow">→</div><div class="step"><div class="circ">4</div><b>Memory</b><span>gets better run over run</span></div><div class="arrow">→</div><div class="step"><div class="circ">5</div><b>Multiplayer</b><span>works where the team works</span></div></div>
     <div class="foot"><span>DevFest İstanbul 2026 — The Harness Is the Agent.</span><span>05</span></div>
   </section>
 <section class="slide" id="s5">
     <p class="kicker">THE FORMAT</p><h1>Seven laws. One harness.</h1>
-    <div class="laws"><div class="card"><div class="num">01</div><h3>Ship beats show.</h3><p>A working deployment outranks a perfect demo.</p></div><div class="card"><div class="num">02</div><h3>Control the harness, not the model.</h3><p>MCP, context, permissions: the power sits here.</p></div><div class="card"><div class="num">03</div><h3>Assume the loop will break.</h3><p>Reliability is engineered, never hoped for.</p></div><div class="card"><div class="num">04</div><h3>Sell adoption, not tools.</h3><p>People trust what they can verify. Design for that.</p></div><div class="card"><div class="num">05</div><h3>Permission is the product.</h3><p>Safety is a feature users pay for — not a brake.</p></div><div class="card"><div class="num">06</div><h3>Long loops win.</h3><p>An agent that runs for hours beats one that answers in seconds.</p></div><div class="card"><div class="num">07</div><h3>Be the engineer they can't hire.</h3><p>The FDE seat is the scarcest in AI right now.</p></div></div>
+    <div class="laws"><div class="card"><div class="num">01</div><h3>Ship beats show.</h3><p>A working deployment outranks a perfect demo.</p></div><div class="card"><div class="num">02</div><h3>Control the harness, not the model.</h3><p>MCP, context, permissions: the power sits here.</p></div><div class="card"><div class="num">03</div><h3>Assume the loop will break.</h3><p>Reliability is engineered, never hoped for.</p></div><div class="card"><div class="num">04</div><h3>Sell adoption, not tools.</h3><p>People trust what they can verify. Design for that.</p></div><div class="card"><div class="num">05</div><h3>Permission is the product.</h3><p>Safety is a feature users pay for — not a brake.</p></div><div class="card"><div class="num">06</div><h3>Long loops win.</h3><p>Always-on beats on-demand — if it survives the night.</p></div><div class="card"><div class="num">07</div><h3>Be the engineer they can't hire.</h3><p>The FDE seat is the scarcest in AI right now.</p></div></div>
     <p class="note">Laws 2, 3 and 5 are the harness: tools, failure paths, permissions. Each law = one lesson from the field.</p>
     <div class="foot"><span>DevFest İstanbul 2026 — The Harness Is the Agent.</span><span>06</span></div>
   </section>
-<section class="slide" id="s8">
+<section class="slide" id="frame">
+    <p class="kicker">THE FRAME</p><h1>Persistent agents need three things.</h1>
+    <div class="frame"><div class="fcol"><span class="tag">LAWS 02 · 06</span><h2>Design.</h2><b>Harness + runtime</b><p>Context just in time, durable execution, schedules. The model is the doctor; the harness is the hospital.</p></div><div class="fcol"><span class="tag">LAW 03</span><h2>Observe.</h2><b>Traces + evals</b><p>Most of the work happens while nobody watches. Traces are the witness; evals turn them into fixes.</p></div><div class="fcol"><span class="tag">LAW 05</span><h2>Govern.</h2><b>Permissions + a stop button</b><p>Who is it acting for, what may it touch, how do we stop it, can we prove what happened?</p></div></div>
+    <p class="take">Always-on agents need an always-on harness.</p>
+    <p class="src">Source: LangChain, “Building Persistent Agents” (8 Dec 2026)</p>
+    <div class="foot"><span>DevFest İstanbul 2026 — The Harness Is the Agent.</span><span>07</span></div>
+  </section>
+<section class="slide" id="s9">
       <p class="kicker">LAW 01 / 07</p>
       <h1>Ship beats show.</h1>
       <div class="lawgrid">
         <div class="left"><ul class="bullets "><li>Your first user is not an audience — it is a workflow.</li><li>Agents already do the work in production: the 56% is not a forecast.</li><li>The winner is not the flashiest screen on stage. It is the service that still answers on Monday morning.</li></ul><p class="take">If it only works in a demo, it doesn't work.</p></div>
         <div class="bleed"><span class="tag">WHERE WE BLED</span><p>Our first launch died on a timezone edge case at 02:00. The model was fine. The system wasn't.</p></div>
       </div>
-      <div class="foot"><span>DevFest İstanbul 2026 — The Harness Is the Agent.</span><span>07</span></div>
-    </section>
-<section class="slide" id="s9">
-      <p class="kicker">LAW 02 / 07</p>
-      <h1>Control the harness, not the model.</h1>
-      <div class="lawgrid">
-        <div class="left"><ul class="bullets "><li>Tool calling is not a capability — it is a contract: permissions, limits, scope.</li><li>Assemble context deliberately: progressive disclosure, not a firehose.</li><li>The sandbox is the agent's playground. You draw the fence.</li></ul><p class="take">Own the harness and the model becomes interchangeable.</p></div>
-        <div class="bleed"><span class="tag">WHERE WE BLED</span><p>We shipped a tool that could write files. It wrote the right file into the wrong repo.</p></div>
-      </div>
       <div class="foot"><span>DevFest İstanbul 2026 — The Harness Is the Agent.</span><span>08</span></div>
     </section>
 <section class="slide" id="s10">
-      <p class="kicker">LAW 03 / 07</p>
-      <h1>Assume the loop will break.</h1>
+      <p class="kicker">LAW 02 / 07</p>
+      <h1>Control the harness, not the model.</h1>
       <div class="lawgrid">
-        <div class="left"><ul class="bullets "><li>Deploying without evals is gambling with your users' trust.</li><li>Observability: traces, tokens, cost. You cannot manage what you cannot see.</li><li>Test the ugly path: a timeout after a partial refund. Can it recover without paying twice?</li></ul><p class="take">Design the recovery before the happy path.</p></div>
-        <div class="bleed"><span class="tag">WHERE WE BLED</span><p>A retry storm tripled our bill in 20 minutes. Backoff is not optional.</p></div>
+        <div class="left"><ul class="bullets "><li>“An agent is a model plus its harness.” The harness decides what the model sees, touches and remembers.</li><li>Tool calling is not a capability — it is a contract: permissions, limits, scope.</li><li>Assemble context just in time: progressive disclosure, not a firehose.</li></ul><p class="take">Own the harness and the model becomes interchangeable.</p></div>
+        <div class="bleed"><span class="tag">WHERE WE BLED</span><p>We shipped a tool that could write files. It wrote the right file into the wrong repo.</p></div>
       </div>
       <div class="foot"><span>DevFest İstanbul 2026 — The Harness Is the Agent.</span><span>09</span></div>
     </section>
 <section class="slide" id="s11">
+      <p class="kicker">LAW 03 / 07</p>
+      <h1>Assume the loop will break.</h1>
+      <div class="lawgrid">
+        <div class="left"><ul class="bullets "><li>Deploying without evals is gambling with your users' trust.</li><li>Always-on means the work happens out of sight. Traces are your only witness.</li><li>Test the ugly path: a timeout after a partial refund. Can it recover without paying twice?</li></ul><p class="take">Design the recovery before the happy path.</p></div>
+        <div class="bleed"><span class="tag">WHERE WE BLED</span><p>A retry storm tripled our bill in 20 minutes. Backoff is not optional.</p></div>
+      </div>
+      <div class="foot"><span>DevFest İstanbul 2026 — The Harness Is the Agent.</span><span>10</span></div>
+    </section>
+<section class="slide" id="s12">
       <p class="kicker">LAW 04 / 07</p>
       <h1>Sell adoption, not tools.</h1>
       <div class="lawgrid">
         <div class="left"><ul class="bullets "><li>Adoption is earned, not purchased.</li><li>Human approval is not friction — it is the accelerant.</li><li>The CIO line of the year: “buy human adoption, not tools.”</li></ul><p class="take">Trust is the interface.</p></div>
         <div class="bleed"><span class="tag">WHERE WE BLED</span><p>Users ignored our agent — until we put an approve button on every action. Usage doubled.</p></div>
       </div>
-      <div class="foot"><span>DevFest İstanbul 2026 — The Harness Is the Agent.</span><span>10</span></div>
-    </section>
-<section class="slide" id="s12">
-      <p class="kicker">LAW 05 / 07</p>
-      <h1>Permission is the product.</h1>
-      <div class="lawgrid">
-        <div class="left"><ul class="bullets "><li>If it reads invoices, it has no business paying them.</li><li>Permissions, allowlists, approval gates: safety is a product feature.</li><li>The industry is braking on purpose: Anthropic delayed training for safety; OpenAI proposed limits. Governance is an operating model, not a document.</li></ul><p class="take">Autonomy is a dial, not a switch.</p></div>
-        <div class="bleed"><span class="tag">WHERE WE BLED</span><p>One over-permissioned token away from an incident report.</p></div>
-      </div>
       <div class="foot"><span>DevFest İstanbul 2026 — The Harness Is the Agent.</span><span>11</span></div>
     </section>
 <section class="slide" id="s13">
+      <p class="kicker">LAW 05 / 07</p>
+      <h1>Permission is the product.</h1>
+      <div class="lawgrid">
+        <div class="left"><ul class="bullets "><li>If it reads invoices, it has no business paying them.</li><li>Permissions, allowlists, approval gates: safety is a product feature.</li><li>Before anything runs always-on: who is it acting for, what can it do, how do we stop it, can we prove what happened?</li></ul><p class="take">Autonomy is a dial, not a switch.</p></div>
+        <div class="bleed"><span class="tag">WHERE WE BLED</span><p>One over-permissioned token away from an incident report.</p></div>
+      </div>
+      <div class="foot"><span>DevFest İstanbul 2026 — The Harness Is the Agent.</span><span>12</span></div>
+    </section>
+<section class="slide" id="s14">
       <p class="kicker">LAW 06 / 07</p>
       <h1>Long loops win.</h1>
       <div class="lawgrid">
-        <div class="left"><ul class="bullets "><li>The real leverage is time, not tokens.</li><li>Memory plus checkpoints: an agent that works all night and reports at dawn.</li><li>Bounded autonomy: long loops, narrow permissions.</li></ul><p class="take">Let it run long. Keep it on a short leash.</p></div>
+        <div class="left"><ul class="bullets "><li>Persistent agents chase a goal that outlasts any single run — waking on events, schedules, a heartbeat.</li><li>Durable execution: survive crashes and redeploys, resume from the last saved step, cap the retries.</li><li>Bounded autonomy: a heartbeat, not a blank cheque.</li></ul><p class="take">Let it run long. Keep it on a short leash.</p></div>
         <div class="bleed"><span class="tag">WHERE WE BLED</span><p>The agent worked. The dashboard didn't. Nobody trusted six hours of invisible work.</p></div>
       </div>
-      <div class="foot"><span>DevFest İstanbul 2026 — The Harness Is the Agent.</span><span>12</span></div>
+      <div class="foot"><span>DevFest İstanbul 2026 — The Harness Is the Agent.</span><span>13</span></div>
     </section>
 <section class="slide" id="s13">
     <p class="kicker">LAW 07 / 07</p><h1>Be the engineer they can't hire.</h1>
@@ -188,7 +201,7 @@ h1{text-wrap:balance;overflow-wrap:break-word}
       <div class="mintcard"><span class="tag">YOUR FIRST MOVE</span><p>This weekend: one real workflow, one agent, local and open tools. Small. Measured. Shipped.</p></div>
     </div>
     <p class="take">You don't need permission to build. You need a target.</p>
-    <div class="foot"><span>DevFest İstanbul 2026 — The Harness Is the Agent.</span><span>13</span></div>
+    <div class="foot"><span>DevFest İstanbul 2026 — The Harness Is the Agent.</span><span>14</span></div>
   </section>
 <section class="slide end" id="s14">
     <p class="kicker">TAKE THIS WITH YOU</p><h1>Seven laws. One checklist.</h1>
