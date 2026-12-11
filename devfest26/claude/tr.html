@@ -59,6 +59,12 @@ ul.bullets li::marker{color:var(--mint)}
 .bleed{background:var(--amber-bg);border-left:3px solid var(--accent);border-radius:16px;padding:3.4vh 2vw;align-self:start;display:flex;flex-direction:column}
 .bleed .tag{color:var(--amber);font-weight:700;letter-spacing:.24em;font-size:clamp(9.5px,.9vw,12px)}
 .bleed p{color:var(--amber-text);font-size:clamp(14px,1.38vw,20px);line-height:1.6;margin:2.4vh 0 0}
+.frame{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;margin-top:1vh}
+.fcol{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:3.4vh 1.8vw 3.6vh}
+.fcol .tag{color:var(--mint);font-weight:700;letter-spacing:.22em;font-size:clamp(9.5px,.9vw,12px)}
+.fcol h2{font-family:"Poppins",Arial,sans-serif;font-size:clamp(26px,2.9vw,42px);line-height:1.1;margin:1.6vh 0 1.4vh;font-weight:600;letter-spacing:-.02em}
+.fcol b{display:block;font-size:clamp(14px,1.3vw,19px);margin-bottom:1.2vh}
+.fcol p{color:var(--muted);font-size:clamp(13px,1.1vw,16px);line-height:1.55;margin:0}
 .careergrid{display:grid;grid-template-columns:1fr 1fr;gap:4vw;flex:1;margin-top:1vh}
 .mini-kicker{color:var(--blue);letter-spacing:.24em;font-size:clamp(10px,.95vw,13px);font-weight:700;margin:0 0 2vh}
 .mintcard{background:var(--green-bg);border-left:3px solid var(--blue);border-radius:16px;padding:3.6vh 2.2vw;display:flex;flex-direction:column;align-self:start}
@@ -81,7 +87,7 @@ h1{text-wrap:balance;overflow-wrap:break-word}
 .bar{position:fixed;top:0;left:0;right:0;height:2px;background:var(--panel);z-index:40}
 .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
 @media (prefers-reduced-motion:reduce){.slide.active{animation:none}.bar i{transition:none}}
-@media (max-width:820px){.slide{padding:5vh 5vw 12vh}.laws{grid-template-columns:repeat(2,1fr)}.lawgrid{grid-template-columns:1fr;gap:2vh}.bleed{min-height:16vh}.statgrid{grid-template-columns:1fr}.statcard{min-height:auto}.steps{flex-wrap:wrap;row-gap:4vw}.step{width:28%}.arrow{display:none}.careergrid{grid-template-columns:1fr}.recap{max-width:100%}}
+@media (max-width:820px){.slide{padding:5vh 5vw 12vh}.laws{grid-template-columns:repeat(2,1fr)}.lawgrid{grid-template-columns:1fr;gap:2vh}.bleed{min-height:16vh}.statgrid{grid-template-columns:1fr}.statcard{min-height:auto}.steps{flex-wrap:wrap;row-gap:4vw}.step{width:28%}.arrow{display:none}.careergrid{grid-template-columns:1fr}.frame{grid-template-columns:1fr}.recap{max-width:100%}}
 @media print{nav{display:none}main{height:auto}body{overflow:visible}.slide{display:flex!important;position:relative;inset:auto;width:100vw;height:100vh;page-break-after:always}@page{size:1280px 720px;margin:0}}
 </style>
 </head>
@@ -107,9 +113,9 @@ h1{text-wrap:balance;overflow-wrap:break-word}
     <p class="kicker">NEDEN ŞİMDİ</p><h1>Pazar, cevaplardan sonuçlara geçti.</h1>
     <div class="statgrid">
       <div class="statcard"><div class="statnum">%56</div><div class="statcap">Vercel'de production deployment'larının %56'sı agent'lar tarafından yapılıyor · Vercel, 2026</div></div>
-      <ul class="bullets "><li>“Agents have arrived” geçen ayın cümlesiydi. Bu ayın konusu harness — Hugging Face workshop, AWS talk.</li><li>AI Dev NYC'de 43 oturumun 20'si agent'tı; OpenAI'ın deployment ekibi yüzlerce production kurulumundan ders paylaştı.</li><li>Microsoft 365'te aktif agent sayısı bir yılda 15x arttı; 1 milyar $+ ciro yapan şirketlerin %40'ı agent'ları ölçekliyor (Microsoft, McKinsey).</li><li>Soru değişti: “Modeller ne yapabilir?” değil, “Agent'ları güvenilir çalıştırabiliyor musun?”</li></ul>
+      <ul class="bullets "><li>“Agents have arrived” geçen ayın cümlesiydi. Bu ay LangChain yeni kategorinin adını koydu: persistent agent — hedefe odaklı, hep açık, her koşuda öğrenen.</li><li>AI Dev NYC'de 43 oturumun 20'si agent'tı; OpenAI'ın deployment ekibi yüzlerce production kurulumundan ders paylaştı.</li><li>Microsoft 365'te aktif agent sayısı bir yılda 15x arttı; 1 milyar $+ ciro yapan şirketlerin %40'ı agent'ları ölçekliyor (Microsoft, McKinsey).</li><li>Soru değişti: “Modeller ne yapabilir?” değil, “Agent'ı güvenilir çalıştırabiliyor musun — bütün gece?”</li></ul>
     </div>
-    <p class="src">Kaynaklar: Vercel (2026) · Microsoft Work Trend Index 2026 · McKinsey State of AI 2026 · AI Dev NYC · Madrona IA40</p>
+    <p class="src">Kaynaklar: Vercel (2026) · Microsoft Work Trend Index 2026 · McKinsey State of AI 2026 · AI Dev NYC · LangChain (8 Aralık 2026)</p>
     <div class="foot"><span>DevFest İstanbul 2026 — Agent, Harness'ın Kendisidir.</span><span>03</span></div>
   </section>
 <section class="slide">
@@ -120,70 +126,77 @@ h1{text-wrap:balance;overflow-wrap:break-word}
     <div class="foot"><span>DevFest İstanbul 2026 — Agent, Harness'ın Kendisidir.</span><span>04</span></div>
   </section>
 <section class="slide" id="s4">
-    <p class="kicker">DÖNÜŞÜM</p><h1>Chatbot'tan iş arkadaşına: beş adım.</h1>
-    <div class="chips"><span class="chip">2016–2024 · Konuşan asistan</span><span class="chip new">2025–2026 · İş yapan agent</span></div>
-    <div class="steps"><div class="step"><div class="circ">1</div><b>Planla</b><span>hedefi adımlara böl</span></div><div class="arrow">→</div><div class="step"><div class="circ">2</div><b>Araçlar · MCP</b><span>doğru sistemleri çağır</span></div><div class="arrow">→</div><div class="step"><div class="circ">3</div><b>Uygula · Sandbox</b><span>sert sınırlar içinde çalış</span></div><div class="arrow">→</div><div class="step"><div class="circ">4</div><b>Doğrula · Eval</b><span>güvenmeden önce kanıtla</span></div><div class="arrow">→</div><div class="step"><div class="circ">5</div><b>Döngü</b><span>çalış, kontrol et, toparla</span></div></div>
+    <p class="kicker">DÖNÜŞÜM</p><h1>Chatbot'tan persistent agent'a.</h1>
+    <div class="chips"><span class="chip">Chatbot · sorulunca cevaplar</span><span class="chip new">Persistent agent · bir hedef için çalışır</span></div>
+    <div class="steps"><div class="step"><div class="circ">1</div><b>Hedef</b><span>görev değil, sonuç</span></div><div class="arrow">→</div><div class="step"><div class="circ">2</div><b>Hep açık</b><span>olay ve takvimle uyanır</span></div><div class="arrow">→</div><div class="step"><div class="circ">3</div><b>Araçlar · MCP</b><span>gerçek sistemlerde iş yapar</span></div><div class="arrow">→</div><div class="step"><div class="circ">4</div><b>Hafıza</b><span>her koşuda daha iyi</span></div><div class="arrow">→</div><div class="step"><div class="circ">5</div><b>Çok oyunculu</b><span>ekip neredeyse orada</span></div></div>
     <div class="foot"><span>DevFest İstanbul 2026 — Agent, Harness'ın Kendisidir.</span><span>05</span></div>
   </section>
 <section class="slide" id="s5">
     <p class="kicker">FORMAT</p><h1>Yedi kanun. Tek harness.</h1>
-    <div class="laws"><div class="card"><div class="num">01</div><h3>Teslimat, gösteriden üstündür.</h3><p>Çalışan bir kurulum, kusursuz bir demoyu yener.</p></div><div class="card"><div class="num">02</div><h3>Modeli değil, harness'ı yönet.</h3><p>MCP, context, izinler: güç burada.</p></div><div class="card"><div class="num">03</div><h3>Döngünün kırılacağını varsay.</h3><p>Güvenilirlik umutla değil, mühendislikle olur.</p></div><div class="card"><div class="num">04</div><h3>Araç değil, benimsenme sat.</h3><p>İnsan doğrulayabildiğine güvenir. Ona göre tasarla.</p></div><div class="card"><div class="num">05</div><h3>Ürün izindir.</h3><p>Güvenlik frendir değil; kullanıcının ödediği özelliktir.</p></div><div class="card"><div class="num">06</div><h3>Uzun döngüler kazanır.</h3><p>Saatlerce çalışan agent, saniyede cevap vereni yener.</p></div><div class="card"><div class="num">07</div><h3>İşe alınamayan mühendis ol.</h3><p>FDE koltuğu, AI'da şu an en nadir koltuk.</p></div></div>
+    <div class="laws"><div class="card"><div class="num">01</div><h3>Teslimat, gösteriden üstündür.</h3><p>Çalışan bir kurulum, kusursuz bir demoyu yener.</p></div><div class="card"><div class="num">02</div><h3>Modeli değil, harness'ı yönet.</h3><p>MCP, context, izinler: güç burada.</p></div><div class="card"><div class="num">03</div><h3>Döngünün kırılacağını varsay.</h3><p>Güvenilirlik umutla değil, mühendislikle olur.</p></div><div class="card"><div class="num">04</div><h3>Araç değil, benimsenme sat.</h3><p>İnsan doğrulayabildiğine güvenir. Ona göre tasarla.</p></div><div class="card"><div class="num">05</div><h3>Ürün izindir.</h3><p>Güvenlik frendir değil; kullanıcının ödediği özelliktir.</p></div><div class="card"><div class="num">06</div><h3>Uzun döngüler kazanır.</h3><p>Hep açık, talep üzerine olanı yener — geceyi atlatabiliyorsa.</p></div><div class="card"><div class="num">07</div><h3>İşe alınamayan mühendis ol.</h3><p>FDE koltuğu, AI'da şu an en nadir koltuk.</p></div></div>
     <p class="note">2, 3 ve 5. kanunlar harness'ın kendisi: araçlar, hata yolları, izinler. Her kanun = sahadan bir ders.</p>
     <div class="foot"><span>DevFest İstanbul 2026 — Agent, Harness'ın Kendisidir.</span><span>06</span></div>
   </section>
-<section class="slide" id="s8">
+<section class="slide" id="frame">
+    <p class="kicker">ÇERÇEVE</p><h1>Persistent agent'ın üç ihtiyacı var.</h1>
+    <div class="frame"><div class="fcol"><span class="tag">KANUN 02 · 06</span><h2>Tasarla.</h2><b>Harness + runtime</b><p>Tam zamanında context, dayanıklı yürütme, zamanlayıcılar. Model doktorsa, harness hastanedir.</p></div><div class="fcol"><span class="tag">KANUN 03</span><h2>Gözle.</h2><b>Trace + eval</b><p>İşin çoğu kimse bakmazken yapılır. Trace tanıktır; eval onu düzeltmeye çevirir.</p></div><div class="fcol"><span class="tag">KANUN 05</span><h2>Yönet.</h2><b>İzinler + durdurma düğmesi</b><p>Kimin adına çalışıyor, neye dokunabilir, nasıl durdururuz, ne olduğunu kanıtlayabilir miyiz?</p></div></div>
+    <p class="take">Hep açık agent, hep açık harness ister.</p>
+    <p class="src">Kaynak: LangChain, “Building Persistent Agents” (8 Aralık 2026)</p>
+    <div class="foot"><span>DevFest İstanbul 2026 — Agent, Harness'ın Kendisidir.</span><span>07</span></div>
+  </section>
+<section class="slide" id="s9">
       <p class="kicker">KANUN 01 / 07</p>
       <h1>Teslimat, gösteriden üstündür.</h1>
       <div class="lawgrid">
         <div class="left"><ul class="bullets "><li>İlk kullanıcın seyirci değil — bir workflow.</li><li>Agent'lar production'da işi zaten yapıyor: %56 bir tahmin değil.</li><li>Kazanan sahnedeki en parlak ekran değil. Pazartesi sabahı hâlâ cevap veren servis.</li></ul><p class="take">Sadece demoda çalışıyorsa, çalışmıyor.</p></div>
         <div class="bleed"><span class="tag">NEREDE YANDIK</span><p>İlk lansmanımız saat 02:00'de bir saat dilimi kenar durumunda öldü. Model iyiydi. Sistem değildi.</p></div>
       </div>
-      <div class="foot"><span>DevFest İstanbul 2026 — Agent, Harness'ın Kendisidir.</span><span>07</span></div>
-    </section>
-<section class="slide" id="s9">
-      <p class="kicker">KANUN 02 / 07</p>
-      <h1>Modeli değil, harness'ı yönet.</h1>
-      <div class="lawgrid">
-        <div class="left"><ul class="bullets "><li>Tool calling bir yetenek değil, sözleşmedir: izinler, limitler, kapsam.</li><li>Context'i bilinçli derle: yangın hortumu değil, kademeli açılım.</li><li>Sandbox agent'ın oyun alanıdır. Çiti sen çizersin.</li></ul><p class="take">Harness'ı sahiplen; model değiştirilebilir olur.</p></div>
-        <div class="bleed"><span class="tag">NEREDE YANDIK</span><p>Dosya yazabilen bir tool yayınladık. Doğru dosyayı yanlış repoya yazdı.</p></div>
-      </div>
       <div class="foot"><span>DevFest İstanbul 2026 — Agent, Harness'ın Kendisidir.</span><span>08</span></div>
     </section>
 <section class="slide" id="s10">
-      <p class="kicker">KANUN 03 / 07</p>
-      <h1>Döngünün kırılacağını varsay.</h1>
+      <p class="kicker">KANUN 02 / 07</p>
+      <h1>Modeli değil, harness'ı yönet.</h1>
       <div class="lawgrid">
-        <div class="left"><ul class="bullets "><li>Eval olmadan deploy, kullanıcının güveniyle kumar oynamaktır.</li><li>Gözlemlenebilirlik: trace, token, maliyet. Görmediğini yönetemezsin.</li><li>Çirkin yolu test et: yarım kalmış iade sırasında timeout. İki kez ödemeden toparlanabiliyor mu?</li></ul><p class="take">Mutlu yoldan önce toparlanmayı tasarla.</p></div>
-        <div class="bleed"><span class="tag">NEREDE YANDIK</span><p>Bir retry fırtınası faturayı 20 dakikada üçe katladı. Backoff opsiyonel değil.</p></div>
+        <div class="left"><ul class="bullets "><li>“Agent, model artı harness'ıdır.” Modelin ne göreceğine, neye dokunacağına, neyi hatırlayacağına harness karar verir.</li><li>Tool calling bir yetenek değil, sözleşmedir: izinler, limitler, kapsam.</li><li>Context'i tam zamanında kur: kademeli açılım, yangın hortumu değil.</li></ul><p class="take">Harness'ı sahiplen; model değiştirilebilir olur.</p></div>
+        <div class="bleed"><span class="tag">NEREDE YANDIK</span><p>Dosya yazabilen bir tool yayınladık. Doğru dosyayı yanlış repoya yazdı.</p></div>
       </div>
       <div class="foot"><span>DevFest İstanbul 2026 — Agent, Harness'ın Kendisidir.</span><span>09</span></div>
     </section>
 <section class="slide" id="s11">
+      <p class="kicker">KANUN 03 / 07</p>
+      <h1>Döngünün kırılacağını varsay.</h1>
+      <div class="lawgrid">
+        <div class="left"><ul class="bullets "><li>Eval olmadan deploy, kullanıcının güveniyle kumar oynamaktır.</li><li>Hep açık demek, işin göz önünde olmadan yapılması demek. Tek tanığın trace'ler.</li><li>Çirkin yolu test et: yarım kalmış iade sırasında timeout. İki kez ödemeden toparlanabiliyor mu?</li></ul><p class="take">Mutlu yoldan önce toparlanmayı tasarla.</p></div>
+        <div class="bleed"><span class="tag">NEREDE YANDIK</span><p>Bir retry fırtınası faturayı 20 dakikada üçe katladı. Backoff opsiyonel değil.</p></div>
+      </div>
+      <div class="foot"><span>DevFest İstanbul 2026 — Agent, Harness'ın Kendisidir.</span><span>10</span></div>
+    </section>
+<section class="slide" id="s12">
       <p class="kicker">KANUN 04 / 07</p>
       <h1>Araç değil, benimsenme sat.</h1>
       <div class="lawgrid">
         <div class="left"><ul class="bullets "><li>Benimsenme satın alınmaz, kazanılır.</li><li>İnsan onayı sürtünme değil — hızlandırıcıdır.</li><li>Yılın CIO cümlesi: “Araç değil, insan adoption'ı satın al.”</li></ul><p class="take">Güven, arayüzün kendisidir.</p></div>
         <div class="bleed"><span class="tag">NEREDE YANDIK</span><p>Kullanıcılar agent'ı görmezden geldi — her aksiyona onay düğmesi koyunca kullanım ikiye katlandı.</p></div>
       </div>
-      <div class="foot"><span>DevFest İstanbul 2026 — Agent, Harness'ın Kendisidir.</span><span>10</span></div>
-    </section>
-<section class="slide" id="s12">
-      <p class="kicker">KANUN 05 / 07</p>
-      <h1>Ürün izindir.</h1>
-      <div class="lawgrid">
-        <div class="left"><ul class="bullets "><li>Fatura okuyan agent'ın ödeme yapmaya hakkı yoktur.</li><li>İzinler, allowlist'ler, onay kapıları: güvenlik bir ürün özelliği.</li><li>Sektör bilerek fren yapıyor: Anthropic eğitimi erteledi, OpenAI sınır önerdi. Governance bir doküman değil, operating model'dir.</li></ul><p class="take">Otonomi bir düğme değil, kadran.</p></div>
-        <div class="bleed"><span class="tag">NEREDE YANDIK</span><p>Fazla yetkili tek bir token, bir olay raporu uzağındaydı.</p></div>
-      </div>
       <div class="foot"><span>DevFest İstanbul 2026 — Agent, Harness'ın Kendisidir.</span><span>11</span></div>
     </section>
 <section class="slide" id="s13">
+      <p class="kicker">KANUN 05 / 07</p>
+      <h1>Ürün izindir.</h1>
+      <div class="lawgrid">
+        <div class="left"><ul class="bullets "><li>Fatura okuyan agent'ın ödeme yapmaya hakkı yoktur.</li><li>İzinler, allowlist'ler, onay kapıları: güvenlik bir ürün özelliği.</li><li>Bir şeyi hep açık çalıştırmadan önce: kimin adına çalışıyor, ne yapabilir, nasıl durdururuz, ne olduğunu kanıtlayabilir miyiz?</li></ul><p class="take">Otonomi bir düğme değil, kadran.</p></div>
+        <div class="bleed"><span class="tag">NEREDE YANDIK</span><p>Fazla yetkili tek bir token, bir olay raporu uzağındaydı.</p></div>
+      </div>
+      <div class="foot"><span>DevFest İstanbul 2026 — Agent, Harness'ın Kendisidir.</span><span>12</span></div>
+    </section>
+<section class="slide" id="s14">
       <p class="kicker">KANUN 06 / 07</p>
       <h1>Uzun döngüler kazanır.</h1>
       <div class="lawgrid">
-        <div class="left"><ul class="bullets "><li>Asıl kaldıraç token değil, zaman.</li><li>Hafıza + checkpoint: gece boyu çalışan, sabah rapor veren agent.</li><li>Sınırlı otonomi: uzun döngü, dar izin.</li></ul><p class="take">Uzun koşsun. Kısa tasmayla.</p></div>
+        <div class="left"><ul class="bullets "><li>Persistent agent tek bir koşudan uzun süren bir hedefin peşindedir — olayla, takvimle, kalp atışıyla uyanır.</li><li>Dayanıklı yürütme: çökmeyi ve redeploy'u atlat, son kayıtlı adımdan devam et, retry'ı sınırla.</li><li>Sınırlı otonomi: kalp atışı evet, açık çek hayır.</li></ul><p class="take">Uzun koşsun. Kısa tasmayla.</p></div>
         <div class="bleed"><span class="tag">NEREDE YANDIK</span><p>Agent çalıştı. Dashboard çalışmadı. Kimse altı saatlik görünmez işe güvenmedi.</p></div>
       </div>
-      <div class="foot"><span>DevFest İstanbul 2026 — Agent, Harness'ın Kendisidir.</span><span>12</span></div>
+      <div class="foot"><span>DevFest İstanbul 2026 — Agent, Harness'ın Kendisidir.</span><span>13</span></div>
     </section>
 <section class="slide" id="s13">
     <p class="kicker">KANUN 07 / 07</p><h1>İşe alınamayan mühendis ol.</h1>
@@ -192,7 +205,7 @@ h1{text-wrap:balance;overflow-wrap:break-word}
       <div class="mintcard"><span class="tag">İLK ADIMIN</span><p>Bu hafta sonu: tek gerçek workflow, tek agent, yerel ve açık araçlar. Küçük. Ölçülü. Teslim.</p></div>
     </div>
     <p class="take">İnşa etmek için izin gerekmez. Hedef gerekir.</p>
-    <div class="foot"><span>DevFest İstanbul 2026 — Agent, Harness'ın Kendisidir.</span><span>13</span></div>
+    <div class="foot"><span>DevFest İstanbul 2026 — Agent, Harness'ın Kendisidir.</span><span>14</span></div>
   </section>
 <section class="slide end" id="s14">
     <p class="kicker">BUNU YANINDA GÖTÜR</p><h1>Yedi kanun. Tek kontrol listesi.</h1>
