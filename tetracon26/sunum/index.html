@@ -30,6 +30,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 ::selection{background:rgba(212,133,106,.35)}
 
 .deck{position:relative;z-index:1;width:100vw;height:100vh}
+.deck[hidden]{display:none!important}
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
   padding:clamp(48px,6.2vw,120px) clamp(48px,6.8vw,130px);
   opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease,visibility 0s linear .5s}
@@ -62,8 +63,8 @@ h2{font-size:clamp(40px,5vw,104px)}
 .col.old .v{color:var(--text-secondary);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px}
 
 /* three keys */
-.three{display:flex;gap:clamp(40px,5vw,96px);flex-wrap:wrap;margin-top:clamp(12px,2vh,24px)}
-.three span{font-size:clamp(56px,6.4vw,124px);font-weight:800;letter-spacing:-0.03em;line-height:1}
+.three{display:flex;gap:clamp(28px,3.4vw,72px);flex-wrap:nowrap;margin-top:clamp(12px,2vh,24px)}
+.three span{font-size:clamp(44px,5.4vw,108px);font-weight:800;letter-spacing:-0.03em;line-height:1}
 
 /* flow */
 .flow{display:flex;align-items:stretch;gap:clamp(12px,1.4vw,28px);margin-top:clamp(32px,5vh,64px);max-width:min(84vw,1600px)}
@@ -81,6 +82,15 @@ h2{font-size:clamp(40px,5vw,104px)}
 .center{align-items:center;text-align:center}
 .center>*{margin-left:auto;margin-right:auto}
 
+.ask{margin-top:clamp(28px,4.5vh,56px);font-size:clamp(24px,2.1vw,40px);font-weight:700;color:var(--accent)}
+.gift{margin-top:clamp(18px,2.6vh,32px);font-size:clamp(18px,1.4vw,28px);color:var(--text-secondary)}
+.gift b{color:var(--text);font-weight:600}
+/* closing QR */
+.qr{display:flex;align-items:center;gap:clamp(20px,2vw,40px);margin-top:clamp(28px,4.5vh,56px);color:var(--text);text-decoration:none}
+.qr-svg{width:clamp(150px,12vw,240px);height:clamp(150px,12vw,240px);border-radius:14px;background:#fff;padding:6px;box-shadow:0 0 0 1px rgba(212,133,106,.5),0 0 40px rgba(212,133,106,.18)}
+.qr-txt{text-align:left}
+.qr-txt b{display:block;font-size:clamp(24px,2vw,40px);font-weight:700}
+.qr-txt span{display:block;font-family:var(--mono);font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-top:10px}
 /* chrome */
 .marker,.counter{position:fixed;bottom:clamp(20px,3vh,36px);z-index:3;font-family:var(--mono);font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--text-secondary)}
 .marker{left:clamp(48px,6.8vw,130px)}
@@ -105,24 +115,26 @@ h2{font-size:clamp(40px,5vw,104px)}
   .slide{position:relative;opacity:1;visibility:visible;transform:none;width:1920px;height:1080px;page-break-after:always;break-after:page;background:var(--bg)}
   body::before,body::after{position:absolute;height:100%}
   .slide:last-child{page-break-after:auto;break-after:auto}
+  .deck[hidden]{display:none!important}
 }
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <div class="tools">
-  <button type="button" onclick="window.print()" aria-label="PDF olarak kaydet" title="PDF olarak kaydet">PDF</button>
+  <button type="button" id="langbtn" onclick="toggleLang()" aria-label="Switch to English" title="EN / TR">EN</button>
+  <button type="button" onclick="window.print()" aria-label="PDF" title="PDF">PDF</button>
   <button type="button" onclick="toggleFull()" aria-label="Tam ekran" title="Tam ekran (F)">F</button>
 </div>
 
-<main class="deck" id="deck">
+<main class="deck" id="deck-tr" lang="tr">
 
-<section class="slide cover active" data-slide="1">
+<section class="slide cover" data-slide="1">
   <p class="label">TETRACON'26 Mühendislik Zirvesi</p>
   <h1>Agent, Harness'ın<br>Kendisidir.</h1>
   <p class="sub">Persistent agent'lar geldi. Onları ayakta tutan şey harness.</p>
   <div class="bar"></div>
-  <p class="who">Murat Aslan<span>Forward Deployed Engineer</span></p>
+  <p class="who">Murat Aslan</p>
 </section>
 
 <section class="slide" data-slide="2">
@@ -134,24 +146,24 @@ h2{font-size:clamp(40px,5vw,104px)}
 <section class="slide" data-slide="3">
   <p class="label">Neden şimdi</p>
   <div class="big">%56</div>
-  <p class="sub">Vercel'de canlıya alınan deployment'ların yarısından fazlasını artık agent'lar yapıyor.</p>
-  <p class="src">Kaynak: Vercel, 2026</p>
+  <p class="sub">Vercel'de canlıya alınan deployment'ların yarısından fazlasını artık agent'lar yapıyor. Microsoft'ta aktif agent sayısı bir yılda 15 kat arttı.</p>
+  <p class="src">Kaynak: Vercel 2026, <span lang="en">Microsoft Work Trend Index</span> 2026</p>
 </section>
 
 <section class="slide" data-slide="4">
   <p class="label">Ne değişti</p>
   <h2>Chatbot'tan persistent agent'a.</h2>
   <div class="compare">
-    <div class="col old"><p class="k">Chatbot</p><p class="v">Sorulunca cevaplar.</p></div>
-    <div class="col"><p class="k">Persistent agent</p><p class="v">Bir hedef için sürekli çalışır.</p></div>
+    <div class="col old"><p class="k" lang="en">Chatbot</p><p class="v">Sorulunca cevaplar.</p></div>
+    <div class="col"><p class="k" lang="en">Persistent agent</p><p class="v">Bir hedef için sürekli çalışır.</p></div>
   </div>
 </section>
 
 <section class="slide" data-slide="5">
-  <p class="label">Persistent agent'ın üç ihtiyacı</p>
+  <p class="label"><span lang="en">Persistent agent</span>'ın üç ihtiyacı</p>
   <div class="three"><span>Tasarla.</span><span class="accent">Gözle.</span><span>Yönet.</span></div>
   <p class="sub">Doğru zamanda doğru bilgi, kimse bakmazken bile görülebilen iş, net izinler ve bir durdurma düğmesi.</p>
-  <p class="src">Kaynak: <a href="https://www.langchain.com/blog/building-persistent-agents" target="_blank" rel="noopener">LangChain, Building Persistent Agents, 8 Aralık 2026</a></p>
+  <p class="src">Kaynak: <a href="https://www.langchain.com/blog/building-persistent-agents" target="_blank" rel="noopener"><span lang="en">LangChain, Building Persistent Agents</span>, 8 Aralık 2026</a></p>
 </section>
 
 <section class="slide" data-slide="6">
@@ -195,6 +207,7 @@ h2{font-size:clamp(40px,5vw,104px)}
   <p class="label">Kural 6</p>
   <h2>İşe alınamayan mühendis ol.</h2>
   <p class="sub">Önümüzdeki hafta gerçek bir iş akışı seç ve yerel, açık araçlarla tek bir agent kur. Küçük tut, sonucunu ölç ve bitir.</p>
+  <p class="ask">Bu hafta bir agent kuracak olan elini kaldırsın.</p>
   <div class="tags"><span class="tag">MCP</span><span class="tag">Harness mühendisliği</span><span class="tag">Eval ve gözlemlenebilirlik</span><span class="tag">Context mühendisliği</span><span class="tag">Sistem düşüncesi</span></div>
 </section>
 
@@ -202,22 +215,137 @@ h2{font-size:clamp(40px,5vw,104px)}
   <p class="label">Kapanış</p>
   <p class="quote">“Kimse izlemiyorken de çalışan sistemler kur.”</p>
   <div class="bar"></div>
-  <p class="who">Teşekkürler<span>Murat Aslan, Forward Deployed Engineer</span></p>
-  <p class="src">Kaynaklar: Vercel (2026), <a href="https://www.langchain.com/blog/building-persistent-agents" target="_blank" rel="noopener">LangChain, Building Persistent Agents (8 Aralık 2026)</a></p>
+  <a class="qr" href="https://www.linkedin.com/in/murataslan1/" target="_blank" rel="noopener"><svg class="qr-svg" role="img" aria-label="LinkedIn QR kodu: linkedin.com/in/murataslan1" shape-rendering="crispEdges" viewBox="0 0 33 33" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+	<g id="QRcode">
+		<rect x="0" y="0" width="33" height="33" fill="#ffffff"/>
+		<path style="stroke:#0d0d0d" transform="translate(2,2.5)" d="M0,0h1M1,0h1M2,0h1M3,0h1M4,0h1M5,0h1M6,0h1M8,0h1M11,0h1M12,0h1M16,0h1M17,0h1M18,0h1M19,0h1M20,0h1M22,0h1M23,0h1M24,0h1M25,0h1M26,0h1M27,0h1M28,0h1M0,1h1M6,1h1M8,1h1M10,1h1M14,1h1M18,1h1M22,1h1M28,1h1M0,2h1M2,2h1M3,2h1M4,2h1M6,2h1M9,2h1M10,2h1M11,2h1M12,2h1M13,2h1M14,2h1M18,2h1M22,2h1M24,2h1M25,2h1M26,2h1M28,2h1M0,3h1M2,3h1M3,3h1M4,3h1M6,3h1M8,3h1M11,3h1M13,3h1M14,3h1M17,3h1M22,3h1M24,3h1M25,3h1M26,3h1M28,3h1M0,4h1M2,4h1M3,4h1M4,4h1M6,4h1M13,4h1M14,4h1M15,4h1M16,4h1M19,4h1M22,4h1M24,4h1M25,4h1M26,4h1M28,4h1M0,5h1M6,5h1M10,5h1M14,5h1M18,5h1M19,5h1M22,5h1M28,5h1M0,6h1M1,6h1M2,6h1M3,6h1M4,6h1M5,6h1M6,6h1M8,6h1M10,6h1M12,6h1M14,6h1M16,6h1M18,6h1M20,6h1M22,6h1M23,6h1M24,6h1M25,6h1M26,6h1M27,6h1M28,6h1M8,7h1M9,7h1M14,7h1M15,7h1M17,7h1M18,7h1M19,7h1M0,8h1M2,8h1M3,8h1M5,8h1M6,8h1M7,8h1M11,8h1M12,8h1M17,8h1M22,8h1M25,8h1M27,8h1M28,8h1M0,9h1M4,9h1M5,9h1M7,9h1M8,9h1M14,9h1M16,9h1M17,9h1M18,9h1M19,9h1M21,9h1M22,9h1M23,9h1M24,9h1M28,9h1M0,10h1M1,10h1M2,10h1M4,10h1M6,10h1M7,10h1M10,10h1M11,10h1M12,10h1M14,10h1M16,10h1M18,10h1M20,10h1M21,10h1M22,10h1M23,10h1M24,10h1M26,10h1M27,10h1M3,11h1M4,11h1M7,11h1M10,11h1M11,11h1M12,11h1M13,11h1M14,11h1M16,11h1M18,11h1M20,11h1M22,11h1M23,11h1M24,11h1M28,11h1M0,12h1M1,12h1M2,12h1M3,12h1M6,12h1M8,12h1M11,12h1M12,12h1M13,12h1M15,12h1M17,12h1M19,12h1M25,12h1M26,12h1M1,13h1M2,13h1M4,13h1M5,13h1M7,13h1M8,13h1M9,13h1M13,13h1M14,13h1M15,13h1M16,13h1M19,13h1M22,13h1M23,13h1M26,13h1M27,13h1M28,13h1M0,14h1M1,14h1M3,14h1M6,14h1M9,14h1M10,14h1M12,14h1M14,14h1M16,14h1M19,14h1M20,14h1M23,14h1M24,14h1M26,14h1M27,14h1M28,14h1M0,15h1M1,15h1M3,15h1M4,15h1M5,15h1M9,15h1M10,15h1M11,15h1M12,15h1M14,15h1M15,15h1M16,15h1M23,15h1M24,15h1M27,15h1M5,16h1M6,16h1M7,16h1M9,16h1M10,16h1M12,16h1M14,16h1M16,16h1M18,16h1M19,16h1M20,16h1M21,16h1M24,16h1M25,16h1M27,16h1M2,17h1M4,17h1M10,17h1M11,17h1M12,17h1M15,17h1M17,17h1M20,17h1M23,17h1M25,17h1M26,17h1M27,17h1M0,18h1M6,18h1M10,18h1M13,18h1M14,18h1M15,18h1M16,18h1M17,18h1M22,18h1M23,18h1M26,18h1M2,19h1M3,19h1M4,19h1M10,19h1M13,19h1M14,19h1M17,19h1M22,19h1M26,19h1M1,20h1M6,20h1M7,20h1M8,20h1M9,20h1M12,20h1M13,20h1M14,20h1M16,20h1M17,20h1M19,20h1M20,20h1M21,20h1M22,20h1M23,20h1M24,20h1M25,20h1M26,20h1M8,21h1M9,21h1M12,21h1M16,21h1M17,21h1M18,21h1M20,21h1M24,21h1M25,21h1M26,21h1M27,21h1M28,21h1M0,22h1M1,22h1M2,22h1M3,22h1M4,22h1M5,22h1M6,22h1M8,22h1M9,22h1M10,22h1M11,22h1M12,22h1M14,22h1M18,22h1M19,22h1M20,22h1M22,22h1M24,22h1M25,22h1M27,22h1M0,23h1M6,23h1M8,23h1M9,23h1M10,23h1M13,23h1M14,23h1M15,23h1M16,23h1M18,23h1M20,23h1M24,23h1M25,23h1M28,23h1M0,24h1M2,24h1M3,24h1M4,24h1M6,24h1M9,24h1M11,24h1M12,24h1M15,24h1M16,24h1M17,24h1M20,24h1M21,24h1M22,24h1M23,24h1M24,24h1M26,24h1M27,24h1M28,24h1M0,25h1M2,25h1M3,25h1M4,25h1M6,25h1M8,25h1M9,25h1M13,25h1M15,25h1M16,25h1M19,25h1M20,25h1M21,25h1M24,25h1M25,25h1M28,25h1M0,26h1M2,26h1M3,26h1M4,26h1M6,26h1M8,26h1M9,26h1M10,26h1M13,26h1M18,26h1M23,26h1M26,26h1M28,26h1M0,27h1M6,27h1M9,27h1M10,27h1M11,27h1M12,27h1M13,27h1M14,27h1M15,27h1M16,27h1M20,27h1M21,27h1M22,27h1M23,27h1M25,27h1M27,27h1M0,28h1M1,28h1M2,28h1M3,28h1M4,28h1M5,28h1M6,28h1M8,28h1M9,28h1M14,28h1M16,28h1M18,28h1M19,28h1M20,28h1M21,28h1M22,28h1M25,28h1M27,28h1"/>
+	</g>
+</svg><span class="qr-txt"><b>Murat Aslan</b><span lang="en">LinkedIn</span></span></a>
+  <p class="gift">Bu sunum sizin: <b>murataslan1.github.io/tetracon26/sunum</b></p>
+  <p class="src">Kaynaklar: Vercel (2026), <span lang="en">Microsoft Work Trend Index</span> (2026), <a href="https://www.langchain.com/blog/building-persistent-agents" target="_blank" rel="noopener"><span lang="en">LangChain, Building Persistent Agents</span> (8 Aralık 2026)</a></p>
 </section>
 
+</main>
+<main class="deck" id="deck-en" lang="en" hidden>
+<section class="slide cover" data-slide="1">
+  <p class="label">TETRACON'26 Engineering Summit</p>
+  <h1>The Harness<br>Is the Agent.</h1>
+  <p class="sub">Persistent agents have arrived. What keeps them standing is the harness.</p>
+  <div class="bar"></div>
+  <p class="who">Murat Aslan</p>
+</section>
+
+<section class="slide" data-slide="2">
+  <p class="label">A demo story</p>
+  <h2>The best demo I ever saw shut down in two weeks.</h2>
+  <p class="sub">The model was the same. The system around it was never ready for real use.</p>
+</section>
+
+<section class="slide" data-slide="3">
+  <p class="label">Why now</p>
+  <div class="big">56%</div>
+  <p class="sub">More than half of production deployments on Vercel are now made by agents. Active agents at Microsoft grew 15x in a year.</p>
+  <p class="src">Sources: Vercel 2026, Microsoft Work Trend Index 2026</p>
+</section>
+
+<section class="slide" data-slide="4">
+  <p class="label">What changed</p>
+  <h2>From chatbot to persistent agent.</h2>
+  <div class="compare">
+    <div class="col old"><p class="k">Chatbot</p><p class="v">Answers when asked.</p></div>
+    <div class="col"><p class="k">Persistent agent</p><p class="v">Works toward a goal, all the time.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-slide="5">
+  <p class="label">What a persistent agent needs</p>
+  <div class="three"><span>Design.</span><span class="accent">Observe.</span><span>Govern.</span></div>
+  <p class="sub">The right context at the right time, work you can see even when nobody is watching, clear permissions and a stop button.</p>
+  <p class="src">Source: <a href="https://www.langchain.com/blog/building-persistent-agents" target="_blank" rel="noopener">LangChain, Building Persistent Agents, 8 Dec 2026</a></p>
+</section>
+
+<section class="slide" data-slide="6">
+  <p class="label">Rule 1</p>
+  <h2>Own the harness.</h2>
+  <p class="sub">The harness decides what the model sees, what it can touch and what it remembers. If you own the harness, you can swap the model whenever you want.</p>
+</section>
+
+<section class="slide" data-slide="7">
+  <p class="label">Rule 2</p>
+  <h2>Assume something will break.</h2>
+  <p class="sub">Deploying without evals puts your users' trust at risk. Design for failure first, then for the happy path.</p>
+</section>
+
+<section class="slide" data-slide="8">
+  <p class="label">Rule 3</p>
+  <h2>Trust is built in the interface.</h2>
+  <p class="sub">People trust what they can check, and they use what they trust.</p>
+</section>
+
+<section class="slide" data-slide="9">
+  <p class="label">Rule 4</p>
+  <h2>An agent that reads invoices should not pay them.</h2>
+  <p class="sub">Every always-on agent should show four things in its interface:</p>
+  <div class="tags"><span class="tag">Who it acts for</span><span class="tag">What it can touch</span><span class="tag">A stop button</span><span class="tag">A record of its work</span></div>
+</section>
+
+<section class="slide" data-slide="10">
+  <p class="label">Rule 5</p>
+  <h2>Let it run long, keep it on a short leash.</h2>
+  <div class="flow">
+    <div class="step"><p class="n">01</p><p class="t">Wakes up on an event or a schedule</p></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="step"><p class="n">02</p><p class="t">Resumes from the last saved step after a crash</p></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="step"><p class="n">03</p><p class="t">Works with limited permissions</p></div>
+  </div>
+</section>
+
+<section class="slide" data-slide="11">
+  <p class="label">Rule 6</p>
+  <h2>Be the engineer they can't hire.</h2>
+  <p class="sub">Next week, pick one real workflow and build a single agent with local, open tools. Keep it small, measure it and ship it.</p>
+  <p class="ask">Raise your hand if you will build one this week.</p>
+  <div class="tags"><span class="tag">MCP</span><span class="tag">Harness engineering</span><span class="tag">Evals and observability</span><span class="tag">Context engineering</span><span class="tag">Systems thinking</span></div>
+</section>
+
+<section class="slide center" data-slide="12">
+  <p class="label">Closing</p>
+  <p class="quote">“Build systems that work even when nobody is watching.”</p>
+  <div class="bar"></div>
+  <a class="qr" href="https://www.linkedin.com/in/murataslan1/" target="_blank" rel="noopener"><svg class="qr-svg" role="img" aria-label="LinkedIn QR code: linkedin.com/in/murataslan1" shape-rendering="crispEdges" viewBox="0 0 33 33" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+	<g id="QRcode">
+		<rect x="0" y="0" width="33" height="33" fill="#ffffff"/>
+		<path style="stroke:#0d0d0d" transform="translate(2,2.5)" d="M0,0h1M1,0h1M2,0h1M3,0h1M4,0h1M5,0h1M6,0h1M8,0h1M11,0h1M12,0h1M16,0h1M17,0h1M18,0h1M19,0h1M20,0h1M22,0h1M23,0h1M24,0h1M25,0h1M26,0h1M27,0h1M28,0h1M0,1h1M6,1h1M8,1h1M10,1h1M14,1h1M18,1h1M22,1h1M28,1h1M0,2h1M2,2h1M3,2h1M4,2h1M6,2h1M9,2h1M10,2h1M11,2h1M12,2h1M13,2h1M14,2h1M18,2h1M22,2h1M24,2h1M25,2h1M26,2h1M28,2h1M0,3h1M2,3h1M3,3h1M4,3h1M6,3h1M8,3h1M11,3h1M13,3h1M14,3h1M17,3h1M22,3h1M24,3h1M25,3h1M26,3h1M28,3h1M0,4h1M2,4h1M3,4h1M4,4h1M6,4h1M13,4h1M14,4h1M15,4h1M16,4h1M19,4h1M22,4h1M24,4h1M25,4h1M26,4h1M28,4h1M0,5h1M6,5h1M10,5h1M14,5h1M18,5h1M19,5h1M22,5h1M28,5h1M0,6h1M1,6h1M2,6h1M3,6h1M4,6h1M5,6h1M6,6h1M8,6h1M10,6h1M12,6h1M14,6h1M16,6h1M18,6h1M20,6h1M22,6h1M23,6h1M24,6h1M25,6h1M26,6h1M27,6h1M28,6h1M8,7h1M9,7h1M14,7h1M15,7h1M17,7h1M18,7h1M19,7h1M0,8h1M2,8h1M3,8h1M5,8h1M6,8h1M7,8h1M11,8h1M12,8h1M17,8h1M22,8h1M25,8h1M27,8h1M28,8h1M0,9h1M4,9h1M5,9h1M7,9h1M8,9h1M14,9h1M16,9h1M17,9h1M18,9h1M19,9h1M21,9h1M22,9h1M23,9h1M24,9h1M28,9h1M0,10h1M1,10h1M2,10h1M4,10h1M6,10h1M7,10h1M10,10h1M11,10h1M12,10h1M14,10h1M16,10h1M18,10h1M20,10h1M21,10h1M22,10h1M23,10h1M24,10h1M26,10h1M27,10h1M3,11h1M4,11h1M7,11h1M10,11h1M11,11h1M12,11h1M13,11h1M14,11h1M16,11h1M18,11h1M20,11h1M22,11h1M23,11h1M24,11h1M28,11h1M0,12h1M1,12h1M2,12h1M3,12h1M6,12h1M8,12h1M11,12h1M12,12h1M13,12h1M15,12h1M17,12h1M19,12h1M25,12h1M26,12h1M1,13h1M2,13h1M4,13h1M5,13h1M7,13h1M8,13h1M9,13h1M13,13h1M14,13h1M15,13h1M16,13h1M19,13h1M22,13h1M23,13h1M26,13h1M27,13h1M28,13h1M0,14h1M1,14h1M3,14h1M6,14h1M9,14h1M10,14h1M12,14h1M14,14h1M16,14h1M19,14h1M20,14h1M23,14h1M24,14h1M26,14h1M27,14h1M28,14h1M0,15h1M1,15h1M3,15h1M4,15h1M5,15h1M9,15h1M10,15h1M11,15h1M12,15h1M14,15h1M15,15h1M16,15h1M23,15h1M24,15h1M27,15h1M5,16h1M6,16h1M7,16h1M9,16h1M10,16h1M12,16h1M14,16h1M16,16h1M18,16h1M19,16h1M20,16h1M21,16h1M24,16h1M25,16h1M27,16h1M2,17h1M4,17h1M10,17h1M11,17h1M12,17h1M15,17h1M17,17h1M20,17h1M23,17h1M25,17h1M26,17h1M27,17h1M0,18h1M6,18h1M10,18h1M13,18h1M14,18h1M15,18h1M16,18h1M17,18h1M22,18h1M23,18h1M26,18h1M2,19h1M3,19h1M4,19h1M10,19h1M13,19h1M14,19h1M17,19h1M22,19h1M26,19h1M1,20h1M6,20h1M7,20h1M8,20h1M9,20h1M12,20h1M13,20h1M14,20h1M16,20h1M17,20h1M19,20h1M20,20h1M21,20h1M22,20h1M23,20h1M24,20h1M25,20h1M26,20h1M8,21h1M9,21h1M12,21h1M16,21h1M17,21h1M18,21h1M20,21h1M24,21h1M25,21h1M26,21h1M27,21h1M28,21h1M0,22h1M1,22h1M2,22h1M3,22h1M4,22h1M5,22h1M6,22h1M8,22h1M9,22h1M10,22h1M11,22h1M12,22h1M14,22h1M18,22h1M19,22h1M20,22h1M22,22h1M24,22h1M25,22h1M27,22h1M0,23h1M6,23h1M8,23h1M9,23h1M10,23h1M13,23h1M14,23h1M15,23h1M16,23h1M18,23h1M20,23h1M24,23h1M25,23h1M28,23h1M0,24h1M2,24h1M3,24h1M4,24h1M6,24h1M9,24h1M11,24h1M12,24h1M15,24h1M16,24h1M17,24h1M20,24h1M21,24h1M22,24h1M23,24h1M24,24h1M26,24h1M27,24h1M28,24h1M0,25h1M2,25h1M3,25h1M4,25h1M6,25h1M8,25h1M9,25h1M13,25h1M15,25h1M16,25h1M19,25h1M20,25h1M21,25h1M24,25h1M25,25h1M28,25h1M0,26h1M2,26h1M3,26h1M4,26h1M6,26h1M8,26h1M9,26h1M10,26h1M13,26h1M18,26h1M23,26h1M26,26h1M28,26h1M0,27h1M6,27h1M9,27h1M10,27h1M11,27h1M12,27h1M13,27h1M14,27h1M15,27h1M16,27h1M20,27h1M21,27h1M22,27h1M23,27h1M25,27h1M27,27h1M0,28h1M1,28h1M2,28h1M3,28h1M4,28h1M5,28h1M6,28h1M8,28h1M9,28h1M14,28h1M16,28h1M18,28h1M19,28h1M20,28h1M21,28h1M22,28h1M25,28h1M27,28h1"/>
+	</g>
+</svg><span class="qr-txt"><b>Murat Aslan</b><span lang="en">LinkedIn</span></span></a>
+  <p class="gift">This deck is yours: <b>murataslan1.github.io/tetracon26/sunum</b></p>
+  <p class="src">Sources: Vercel (2026), Microsoft Work Trend Index (2026), <a href="https://www.langchain.com/blog/building-persistent-agents" target="_blank" rel="noopener">LangChain, Building Persistent Agents (8 Dec 2026)</a></p>
+</section>
 </main>
 
 <div class="marker">TETRACON'26</div>
 <div class="counter" id="counter">01 / 12</div>
 
 <script>
-const slides=[...document.querySelectorAll('.slide')];
-const total=slides.length;let cur=0;
+const decks={tr:document.getElementById('deck-tr'),en:document.getElementById('deck-en')};
+let lang=(new URLSearchParams(location.search).get('lang')||localStorage.getItem('tetracon-lang')||'tr').toLowerCase()==='en'?'en':'tr';
+let slides=[],total=0,cur=0;
+function setLang(l){
+  lang=l;localStorage.setItem('tetracon-lang',l);
+  decks.tr.hidden=l!=='tr';decks.en.hidden=l!=='en';
+  document.documentElement.lang=l;
+  slides=[...decks[l].querySelectorAll('.slide')];total=slides.length;
+  const b=document.getElementById('langbtn');b.textContent=l==='tr'?'EN':'TR';
+  b.setAttribute('aria-label',l==='tr'?'Switch to English':'Türkçeye geç');
+  document.title=l==='tr'?"TETRACON'26: Agent, Harness'ın Kendisidir.":"TETRACON'26: The Harness Is the Agent.";
+}
+function toggleLang(){setLang(lang==='tr'?'en':'tr');goTo(cur)}
+setLang(lang);
 const pad=n=>String(n).padStart(2,'0');
 function goTo(i){
   cur=Math.max(0,Math.min(total-1,i));
-  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));slides[cur].classList.add('active');
   document.getElementById('counter').textContent=pad(cur+1)+' / '+pad(total);
   document.getElementById('progress').style.width=((cur+1)/total*100)+'%';
   if(location.hash!=='#'+(cur+1))history.replaceState(null,'','#'+(cur+1));
@@ -233,6 +361,7 @@ addEventListener('keydown',e=>{
   else if(k==='End'){e.preventDefault();goTo(total-1)}
   else if(k==='f'||k==='F'){toggleFull()}
   else if(k==='Escape'&&document.fullscreenElement){document.exitFullscreen()}
+  else if(k==='l'||k==='L'){toggleLang()}
 });
 addEventListener('click',e=>{
   if(e.target.closest('button,a')||String(getSelection()).length)return;
