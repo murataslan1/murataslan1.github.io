@@ -2,18 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://murataslan1.github.io/</loc>
-    <lastmod>2026-01-28</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://murataslan1.github.io/about</loc>
-    <lastmod>2026-01-28</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://murataslan1.github.io/portfolio</loc>
-    <lastmod>2026-01-28</lastmod>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://murataslan1.github.io/community</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://murataslan1.github.io/newsletter</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://murataslan1.github.io/contact</loc>
-    <lastmod>2026-01-28</lastmod>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://murataslan1.github.io/claude-code-skills</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://murataslan1.github.io/tetracon26/sunum/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
 </urlset>

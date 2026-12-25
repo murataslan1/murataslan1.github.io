@@ -63,6 +63,7 @@ export const Newsletter = () => {
     <section className="newsletter-page">
       <Seo
         title="Field Notes Newsletter"
+        image="https://murataslan1.github.io/img/og/newsletter.jpg"
         description="Field Notes by Murat Aslan. What I'm building with AI agents, what broke, and what I learned in the room. Short, practical and free."
       />
 

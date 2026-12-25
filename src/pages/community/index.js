@@ -40,7 +40,8 @@ export const Community = () => {
     <section className="community-page">
       <Seo
         title="Community"
-        description="Talks, meetups and community events in Ankara and İstanbul: ClawCon, HSD Türkiye, KamuKOD, DevFest Ankara, Devin Meetup Ankara and more."
+        image="https://murataslan1.github.io/img/og/community.jpg"
+        description="Talks, meetups and community events in Ankara and İstanbul: TETRACON'26, ClawCon, HSD Türkiye, KamuKOD, DevFest Ankara, Devin Meetup Ankara and more."
       />
 
       <div className="community-container">

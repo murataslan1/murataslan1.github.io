@@ -186,25 +186,13 @@ export const About = () => {
             <h2>Tech Stack</h2>
           </FadeInUp>
 
-          <div className="progress-list">
-            {skills.map((skill, i) => (
-              <FadeInUp key={skill.name} delay={i * 0.1} className="progress-item">
-                <div className="progress-header">
-                  <span className="progress-name">{skill.name}</span>
-                  <span className="progress-value">{skill.value}%</span>
-                </div>
-                <div className="progress-bar">
-                  <motion.div 
-                    className="progress-fill"
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${skill.value}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1, delay: i * 0.1 }}
-                  />
-                </div>
-              </FadeInUp>
-            ))}
-          </div>
+          <FadeInUp delay={0.1}>
+            <ul className="stack-chips">
+              {skills.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
+          </FadeInUp>
         </div>
 
         {/* Experience Section */}

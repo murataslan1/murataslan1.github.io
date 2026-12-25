@@ -193,10 +193,15 @@ const techCategories = [
 
 const achievements = [
   { value: "50+", label: "PRs Merged", emoji: "🚀" },
-  { value: "258", label: "Public Repos", emoji: "⭐" },
+  { value: "259", label: "Public Repos", emoji: "⭐" },
   { value: String(communityTalks.length), label: "Talks Given", emoji: "🎤" },
   { value: `${communityPosts.length}+`, label: "Community Events in 2026", emoji: "🤝" },
 ];
+
+const mergedContributions = opensourceContributions
+  .filter((item) => item.merged)
+  .sort((a, b) => b.merged - a.merged)
+  .slice(0, 6);
 
 const caseStudies = dataportfolio.filter((item) => item.caseStudy);
 
@@ -693,7 +698,7 @@ export const Home = () => {
             <h1 className="hero__title">
               Hi, I'm <span className="gradient-text">Murat</span>
               <br />
-              <span className="hero__subtitle">I contribute to open source</span>
+              <span className="hero__subtitle">I build AI agents that keep working when nobody is watching.</span>
             </h1>
           </FadeInUp>
 
@@ -708,7 +713,7 @@ export const Home = () => {
 
           <FadeInUp delay={0.4}>
             <p className="hero__proof">
-              50+ merged PRs · Speaker at ClawCon & Claude Community · Ankara
+              50+ merged PRs · Speaker at TETRACON, ClawCon & Claude Community · Ankara
             </p>
           </FadeInUp>
         </div>
@@ -739,14 +744,14 @@ export const Home = () => {
           ))}
         </Marquee>
         <Marquee speed={6} direction="right">
-          {opensourceContributions.slice(0, 6).map((item, idx) => {
+          {mergedContributions.map((item, idx) => {
             const colors = ["green", "purple", "blue", "orange", "pink", "cyan"];
             return (
               <MarqueeItem
                 key={item.project}
                 emoji="✅"
                 label={item.project}
-                value={`${item.prs} PRs`}
+                value={`${item.merged} merged`}
                 className={`marquee-item--${colors[idx % colors.length]}`}
               />
             );

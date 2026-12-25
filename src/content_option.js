@@ -2,9 +2,9 @@ const logotext = "MURAT ASLAN";
 const meta = {
   title: "Murat Aslan | Open Source Developer",
   description:
-    "Open source contributor and community speaker in Ankara. 50+ merged PRs to VS Code, Coolify, Traefik, Node.js and more. I get on a call, find the real problem and ship a working fix first. Book a free 30-min call.",
+    "I build AI agents that keep working when nobody is watching. Open source contributor and community speaker in Ankara. 50+ merged PRs to VS Code, Coolify, Traefik, Croc and more. I get on a call, find the real problem and ship a working fix first. Book a free 30-min call.",
   siteUrl: "https://murataslan1.github.io/",
-  image: "https://murataslan1.github.io/profile.png",
+  image: "https://murataslan1.github.io/img/og/home.jpg",
   role: "Full Stack Developer",
   location: "Ankara, Turkey"
 };
@@ -18,20 +18,20 @@ const introdata = {
     fourth: "Full Stack Developer"
   },
   description:
-    "Passionate open source contributor with 50+ merged pull requests to major projects including VS Code (195k⭐), Coolify (66k⭐), Traefik (65k⭐), context-mode (34k⭐), Node.js, Vercel AI SDK, LangChain.js, Deno, Trivy, and more. Full stack developer with 258 public repos, specializing in TypeScript, Go, and Cloud Native technologies.",
+    "Passionate open source contributor with 50+ merged pull requests to major projects including VS Code (195k⭐), Coolify (66k⭐), Traefik (65k⭐), Croc (41k⭐), Vercel AI SDK, LangChain.js, Deno, Trivy, and more. Full stack developer with 258 public repos, specializing in TypeScript, Go, and Cloud Native technologies.",
   your_img_url: "/profile.png"
 };
 
 const dataabout = {
   title: "About Me",
   aboutme:
-    "I'm a full stack developer and open source contributor in Ankara. Open source taught me how I work: use the tool, find where it actually breaks, fix it, get the fix merged. That's 200+ pull requests (50+ merged) to VS Code, Coolify, Traefik, Node.js, Vercel AI SDK, LangChain.js, Deno and more. In 2026 I spoke at ClawCon Ankara, the Claude Community meetup and HSD Türkiye. With teams I work the same way: a 30-minute call, the real problem solved first, then building and scaling."
+    "I'm a full stack developer and open source contributor in Ankara. Open source taught me how I work: use the tool, find where it actually breaks, fix it, get the fix merged. That's 200+ pull requests (50+ merged) to VS Code, Coolify, Traefik, Croc, Vercel AI SDK, LangChain.js, Deno and more. In 2026 I spoke at TETRACON'26, ClawCon Ankara, the Claude Community meetup and HSD Türkiye. With teams I work the same way: a 30-minute call, the real problem solved first, then building and scaling."
 };
 
 const worktimeline = [
   {
     jobtitle: "Speaker & Community Builder",
-    where: "ClawCon Ankara, Claude Community, HSD Türkiye, Ankara AI & developer communities",
+    where: "TETRACON'26, ClawCon Ankara, Claude Community, HSD Türkiye, Ankara AI & developer communities",
     date: "2026"
   },
   {
@@ -47,34 +47,13 @@ const worktimeline = [
 ];
 
 const skills = [
-  {
-    name: "TypeScript/JavaScript",
-    value: 95
-  },
-  {
-    name: "React/Next.js",
-    value: 90
-  },
-  {
-    name: "Go",
-    value: 85
-  },
-  {
-    name: "PHP/Laravel",
-    value: 85
-  },
-  {
-    name: "Docker/Kubernetes",
-    value: 80
-  },
-  {
-    name: "Python",
-    value: 75
-  },
-  {
-    name: "Rust",
-    value: 70
-  }
+  "TypeScript/JavaScript",
+  "React/Next.js",
+  "Go",
+  "PHP/Laravel",
+  "Docker/Kubernetes",
+  "Python",
+  "Rust"
 ];
 
 const services = [
@@ -86,7 +65,7 @@ const services = [
   {
     title: "Open Source Contributions",
     description:
-      "50+ merged PRs across 200+ total contributions: VS Code (41 PRs), Coolify (34 PRs), context-mode, Traefik (65k⭐), Node.js, Vercel AI SDK, T3Code, LangChain.js, Deno, and more."
+      "50+ merged PRs across 200+ total contributions: Coolify (7 merged), VS Code (5 merged), Croc (4 merged), Traefik (3 merged), Vercel AI SDK, T3Code, LangChain.js, Deno, and more."
   },
   {
     title: "Full Stack Development",
@@ -121,9 +100,9 @@ const callCta = {
   body:
     "Tell me what's slowing your team down. I'll ask until I understand the real constraint, then show you a working fix before we talk about anything else.",
   proof: [
-    "50+ merged PRs: VS Code, Coolify, Traefik, Node.js",
-    "Speaker: ClawCon Ankara, Claude Community, HSD Türkiye",
-    "In 13+ community rooms in 2026"
+    "50+ merged PRs: VS Code, Coolify, Traefik, Croc",
+    "Speaker: TETRACON'26, ClawCon Ankara, Claude Community, HSD Türkiye",
+    "In 20+ community rooms in 2026"
   ],
   button: "Book a free 30-min call",
   note: "Step 1 takes 30 minutes and costs nothing. If I can't help, you'll still leave with a clearer problem."

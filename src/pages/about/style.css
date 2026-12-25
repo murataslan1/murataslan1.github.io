@@ -357,3 +357,19 @@
     gap: var(--space-xs);
   }
 }
+
+.stack-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack-chips li {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
