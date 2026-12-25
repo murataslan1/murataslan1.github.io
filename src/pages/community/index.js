@@ -179,7 +179,7 @@ export const Community = () => {
                   <div className="post-card__media">
                     <img src={post.img} alt={post.imgAlt} loading="lazy" />
                     <span
-                      className={`post-card__role${post.role === "Speaker" ? " post-card__role--speaker" : ""}`}
+                      className={`post-card__role${post.role.startsWith("Speaker") ? " post-card__role--speaker" : ""}`}
                     >
                       {post.role}
                     </span>

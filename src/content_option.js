@@ -679,6 +679,14 @@ const communityStats = [
 
 const communityTalks = [
   {
+    title: "The Harness Is the Agent",
+    event: "TETRACON'26, GDG on Campus OSTİM Tech",
+    date: "December 12, 2026",
+    place: "Ankara",
+    link: "/tetracon26/sunum/?lang=en",
+    topics: ["Agent harness", "Persistent agents", "Evals"]
+  },
+  {
     title: "Context Engineering: The page after prompt",
     event: "HSD Türkiye (Huawei Student Developers)",
     date: "May 15, 2026",
@@ -745,6 +753,193 @@ const fdePrinciples = [
 
 const communityPosts = [
   {
+    event: "The Egg Club #004: Physical AI",
+    host: "The Egg Club, e2vc, CoZone",
+    date: "Dec 20, 2026",
+    role: "Builder session",
+    img: "/img/community/egg-club-4-0.jpg",
+    imgAlt: "Group photo at The Egg Club #004 in CoZone, Ankara",
+    quote:
+      "You show up on a Sunday morning, pitch an idea in 60 seconds, find a team and build until the evening.",
+    fieldNote:
+      "45 people, 23 ideas, 10 demos. The room's favourite was LungPilot, a camera-only co-pilot for robotic bronchoscopy.",
+    takeaway:
+      "Physical AI is AI that sees, moves and does things in the real world. One Sunday was enough to get ten demos of it running.",
+    engagement: { likes: 48, comments: 1, reposts: 3 },
+    linkedin:
+      "https://www.linkedin.com/posts/murataslan1_theeggclub-physicalai-robotics-activity-7540748723509882881-ZIde"
+  },
+  {
+    event: "DevFest Istanbul",
+    host: "GDG Istanbul",
+    date: "Dec 19, 2026",
+    role: "In the room",
+    img: "/img/community/devfest-istanbul-0.jpg",
+    imgAlt: "Murat Aslan in front of the DevFest Istanbul wall",
+    quote:
+      "We spent ten years learning to run the first kind reliably. Now we start learning the second.",
+    fieldNote:
+      "Microservices are predictable and code driven. AI agents are unpredictable and prompt driven. Abdel Sghiouar put both on one screen.",
+    takeaway:
+      "Real numbers from real systems teach more than any polished demo.",
+    engagement: { likes: 84, comments: 17, reposts: 1 },
+    linkedin:
+      "https://www.linkedin.com/posts/murataslan1_dfist26-devfestistanbul-gdg-activity-7540670071988281344-TBxE"
+  },
+  {
+    event: "Clay Club Ankara #1",
+    host: "Clay Club Ankara, Garaj X",
+    date: "Dec 14, 2026",
+    role: "In the room",
+    img: "/img/community/clay-club-0.jpg",
+    imgAlt: "Group photo at the first Clay Club Ankara",
+    quote:
+      "AI assistants don't make up their answers. They read pages and repeat them.",
+    fieldNote:
+      "Emre Elbeyoglu asked ChatGPT and Gemini 10 questions a buyer would ask. His own product came up zero times, and he opened with that slide.",
+    takeaway:
+      "Measure first, change one thing, measure again. The habit I use for agents works for marketing too.",
+    engagement: { likes: 37, comments: 12, reposts: 2 },
+    linkedin:
+      "https://www.linkedin.com/posts/murataslan1_clayclub-ankara-gtm-activity-7538865782110347264-ulod"
+  },
+  {
+    event: "DATA SPEAK 26",
+    host: "METU Statistics and Data Science Club",
+    date: "Dec 13, 2026",
+    role: "In the room",
+    img: "/img/community/data-speak-0.jpg",
+    imgAlt: "Speaker presenting the move from chatbot to agent at DATA SPEAK 26",
+    quote:
+      "In school, most of the time goes into the model. In the field, it goes into the steps before it.",
+    fieldNote:
+      "Six companies said it in six different ways: the skill they need most is cleaning, connecting and owning messy real world data.",
+    takeaway:
+      "The model did not suddenly get smarter, its role changed. It went from giving answers to finishing the work.",
+    engagement: { likes: 43, comments: 6, reposts: 1 },
+    linkedin:
+      "https://www.linkedin.com/posts/murataslan1_dataspeak26-metu-odtaes-activity-7537971045731811328-D1hT"
+  },
+  {
+    event: "TETRACON'26",
+    host: "GDG on Campus OSTİM Tech",
+    date: "Dec 12, 2026",
+    role: "Speaker",
+    img: "/img/community/tetracon-0.jpg",
+    imgAlt: "Murat Aslan speaking on stage at TETRACON'26, OSTİM Technical University",
+    quote:
+      "The code is the easy part now. The system around it is the job.",
+    fieldNote:
+      "Defense, automotive and software shared one stage. The same message kept coming back: the real learning starts where the textbook ends.",
+    takeaway:
+      "Build systems that keep working when nobody is watching.",
+    engagement: { likes: 9, comments: 4, reposts: 1 },
+    linkedin:
+      "https://www.linkedin.com/posts/murataslan1_tetracon26-gdg-aiagents-activity-7538511972745494530-deDZ"
+  },
+  {
+    event: "The Egg Club #003: Generative Media",
+    host: "The Egg Club, fal, CoZone",
+    date: "Dec 6, 2026",
+    role: "Builder session",
+    img: "/img/community/egg-club-3-0.jpg",
+    imgAlt: "Group photo at The Egg Club #003 in CoZone, Ankara",
+    quote:
+      "You learn more in one Sunday of hacking with strangers than in a month of tutorials.",
+    fieldNote:
+      "13 teams, one day. High schoolers next to PhD students, engineers next to artists.",
+    takeaway:
+      "Our team built The Cube, a 90s self reflection game rebuilt in Turkish. You answer out loud and your journey plays back as one film.",
+    engagement: { likes: 53, comments: 3, reposts: 2 },
+    linkedin:
+      "https://www.linkedin.com/posts/murataslan1_you-learn-more-in-one-sunday-of-hacking-with-activity-7535590197997211649-0-6L"
+  },
+  {
+    event: "SEDEC 2026 and Nexus Expo 2026",
+    host: "Supported by KamuYZ",
+    date: "Dec 2026",
+    role: "In the room",
+    img: "/img/community/sedec-0.jpg",
+    imgAlt: "Murat Aslan next to an underwater drone at SEDEC 2026",
+    quote:
+      "Every stand showed a machine taking one more decision away from a human.",
+    fieldNote:
+      "The loudest stands showed what machines can do. The quietest table asked what they should be allowed to do.",
+    takeaway:
+      "I see the same shift from hardware and from AI agents. The sensor collects the signal. The model makes the call.",
+    engagement: { likes: 55, comments: 8, reposts: 2 },
+    linkedin:
+      "https://www.linkedin.com/posts/murataslan1_at-sedec-2026-and-nexus-expo-2026-activity-7534145291160219648-niiA"
+  },
+  {
+    event: "Codex Community Meetup Ankara",
+    host: "Berat Kjamili, Garaj X TEKMER",
+    date: "Nov 2026",
+    role: "In the room",
+    img: "/img/community/codex-meetup-0.jpg",
+    imgAlt: "Opening of the Codex Community Meetup in Ankara",
+    quote:
+      "Give your demo a reason to exist. People forget features. They remember why you built it.",
+    fieldNote:
+      "Over 40 people came on a weekday evening. When the venue closed, 15 to 20 of us moved to a cafe and kept going.",
+    takeaway:
+      "Write the success numbers before the pilot starts, or every pilot ends with ‘looks promising’.",
+    engagement: { likes: 33, comments: 5, reposts: 3 },
+    linkedin:
+      "https://www.linkedin.com/posts/murataslan1_ankara-ai-codex-activity-7530893106716807168-Z4cR"
+  },
+  {
+    event: "The Egg Club #002",
+    host: "The Egg Club, ODTÜ TEKNOKENT",
+    date: "Nov 22, 2026",
+    role: "Builder session",
+    img: "/img/community/egg-club-2-0.jpg",
+    imgAlt: "Group photo at The Egg Club #002 in the ODTÜ TEKNOKENT garage",
+    quote:
+      "The garage was never about the building. It was about permission.",
+    fieldNote:
+      "39 people in a garage. No jury, no prizes, no ranking. By evening there were 8 projects on the projector.",
+    takeaway:
+      "Remove the scoreboard, and you get the best version of everyone in the room.",
+    engagement: { likes: 67, comments: 6, reposts: 7 },
+    linkedin:
+      "https://www.linkedin.com/posts/murataslan1_ankara-odtu-startups-activity-7530624807651012608-CWeY"
+  },
+  {
+    event: "Ankara Data Community #5",
+    host: "Ankara Data Community, Ankara Üniversitesi Tekmer",
+    date: "Nov 19, 2026",
+    role: "In the room",
+    img: "/img/community/data-community-5-0.jpg",
+    imgAlt: "Murat Aslan at Ankara Data Community #5",
+    quote:
+      "AI isn’t making core skills less valuable. It’s making weak foundations more visible.",
+    fieldNote:
+      "Erkan Şirin on what stays valuable while AI keeps changing the data profession.",
+    takeaway:
+      "AI output is a draft, not a decision. Verification, context and accountability still belong to the human.",
+    engagement: { likes: 39, comments: 6, reposts: 2 },
+    linkedin:
+      "https://www.linkedin.com/posts/murataslan1_data-ai-dataengineering-activity-7529516763500404736-kvbG"
+  },
+  {
+    event: "KentselZeka: Urban Intelligence Summit",
+    host: "KamuYZ, HANE, Bilkent TEKMER",
+    date: "Nov 2026",
+    role: "In the room",
+    img: "/img/community/kentselzeka-0.jpg",
+    imgAlt: "Group photo at the KentselZeka summit in Ankara",
+    quote:
+      "A smart city that wastes energy is not smart at all.",
+    fieldNote:
+      "A robot dog walked through the summit and everybody stepped aside. We are already giving way to machines in public space.",
+    takeaway:
+      "A wrong prediction on a dashboard is a bad chart. A wrong decision on a sidewalk is a person.",
+    engagement: { likes: 53, comments: 2, reposts: 6 },
+    linkedin:
+      "https://www.linkedin.com/posts/murataslan1_cop31-kentselzeka-smartcities-activity-7526730079545143296-wr-F"
+  },
+  {
     event: "Devin Meetup Ankara",
     host: "Cognition · BuilderMare",
     date: "Nov 8, 2026",
@@ -766,7 +961,7 @@ const communityPosts = [
     event: "FIL Network #6: AI, From Intelligence to Impact",
     host: "Future Innovation Leaders · Bilkent TEKMER",
     date: "Nov 6, 2026",
-    role: "Attendee · past co-organizer",
+    role: "Speaker · past co-organizer",
     img: "/img/community/fil-network-0.jpg",
     imgAlt: "Attendees of FIL Network #6 at Bilkent TEKMER",
     quote:
@@ -783,7 +978,7 @@ const communityPosts = [
     event: "E-Ticaret Sohbetleri",
     host: "CoZone · ODTÜ Teknokent",
     date: "Nov 4, 2026",
-    role: "Attendee",
+    role: "Speaker",
     img: "/img/community/eticaret-4.jpg",
     imgAlt: "Speaker on stage at E-Ticaret Sohbetleri, CoZone ODTÜ Teknokent",
     quote:
@@ -800,7 +995,7 @@ const communityPosts = [
     event: "DevFest'26 Ankara",
     host: "GDG Ankara · GDG Cloud Ankara · GDG on Campus METU",
     date: "Nov 1, 2026",
-    role: "Attendee",
+    role: "Speaker",
     img: "/img/community/devfest-1.jpg",
     imgAlt: "Murat with community members at the DevFest Ankara photo wall",
     quote: "First they asked who it's for. Then they asked if it's even a who.",
@@ -817,7 +1012,7 @@ const communityPosts = [
     event: "fal Meetup Ankara",
     host: "fal · ARDVENTURE",
     date: "Oct 23, 2026",
-    role: "Attendee",
+    role: "Speaker",
     img: "/img/community/fal-ankara-0.jpg",
     imgAlt: "fal presenting generative media to a full room at ARDVENTURE, Ankara",
     quote:
@@ -834,7 +1029,7 @@ const communityPosts = [
     event: "Kodun Ötesi #1 with Fatih Arslan",
     host: "Yazılımcı Buluşmaları Ankara",
     date: "Oct 3, 2026",
-    role: "Attendee",
+    role: "Speaker",
     img: "/img/community/kodun-otesi-0.jpg",
     imgAlt: "Fatih Arslan on stage at Kodun Ötesi #1, Yazılımcı Buluşmaları Ankara",
     quote: "Ankara has a developer community. Today it showed up.",
@@ -866,7 +1061,7 @@ const communityPosts = [
     event: "Personal Data Protection in the Age of AI, 5G and Smart Technologies",
     host: "KVKK · Anadolu Bilişim Buluşmaları · KamuYZ",
     date: "Sep 24, 2026",
-    role: "Attendee",
+    role: "Speaker",
     img: "/img/community/kvkk-summit-0.jpg",
     imgAlt: "Personal data protection summit hosted by KVKK",
     quote: "AI didn't break your data compliance. A spreadsheet did.",
@@ -881,7 +1076,7 @@ const communityPosts = [
     event: "GITEX AI Türkiye",
     host: "Istanbul Expo Center · First edition",
     date: "Sep 2026",
-    role: "Attendee",
+    role: "Speaker",
     img: "/img/community/gitex-ai-0.jpg",
     imgAlt: "Murat at GITEX AI Türkiye, Istanbul Expo Center",
     quote: "The most expensive AI is the one nobody uses.",
@@ -896,7 +1091,7 @@ const communityPosts = [
     event: "TOBB Business AI Summit",
     host: "TOBB Türkiye Yazılım Meclisi · KamuYZ",
     date: "Jul 2026",
-    role: "Attendee",
+    role: "Speaker",
     img: "/img/community/tobb-ai-summit-0.jpg",
     imgAlt: "Full hall at the TOBB Business AI Summit in Ankara",
     quote:
@@ -928,7 +1123,7 @@ const communityPosts = [
     event: "WORLDEF Istanbul 2026",
     host: "WORLDEF · Executive pass",
     date: "Jun 2026",
-    role: "Attendee",
+    role: "Speaker",
     img: "/img/community/worldef-0.jpg",
     imgAlt: "Murat at WORLDEF Istanbul 2026",
     quote:
@@ -992,6 +1187,20 @@ const communityMoreNotes = [
     line: "Some communities talk about AI. This one builds with it, with real code on the screen and laptops open.",
     linkedin:
       "https://www.linkedin.com/posts/murataslan1_ankaraaicommunity-promptengineering-gepa-activity-7514282375036686336-nL85"
+  },
+  {
+    event: "İklimZeka: Climate Intelligence Summit",
+    date: "Sep 2026",
+    line: "AI can help us see climate changes coming earlier. What we do with that warning is still up to us.",
+    linkedin:
+      "https://www.linkedin.com/posts/murataslan1_iaovklimzeka-climateintelligence-yapayzeka-activity-7511383950062325760-F2Xh"
+  },
+  {
+    event: "Python Talks: MicroPython, Microcontrollers and E-Ink",
+    date: "Sep 2026",
+    line: "MicroPython is not small CPython. A few hundred KB of RAM forces a different design.",
+    linkedin:
+      "https://www.linkedin.com/posts/murataslan1_pythonankara-micropython-eink-activity-7509303261183512576-QG6_"
   }
 ];
 
