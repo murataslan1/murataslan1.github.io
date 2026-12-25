@@ -773,7 +773,7 @@ const communityPosts = [
     event: "DevFest Istanbul",
     host: "GDG Istanbul",
     date: "Dec 19, 2026",
-    role: "In the room",
+    role: "Speaker",
     img: "/img/community/devfest-istanbul-0.jpg",
     imgAlt: "Murat Aslan in front of the DevFest Istanbul wall",
     quote:
@@ -790,7 +790,7 @@ const communityPosts = [
     event: "Clay Club Ankara #1",
     host: "Clay Club Ankara, Garaj X",
     date: "Dec 14, 2026",
-    role: "In the room",
+    role: "Speaker",
     img: "/img/community/clay-club-0.jpg",
     imgAlt: "Group photo at the first Clay Club Ankara",
     quote:
@@ -807,7 +807,7 @@ const communityPosts = [
     event: "DATA SPEAK 26",
     host: "METU Statistics and Data Science Club",
     date: "Dec 13, 2026",
-    role: "In the room",
+    role: "Speaker",
     img: "/img/community/data-speak-0.jpg",
     imgAlt: "Speaker presenting the move from chatbot to agent at DATA SPEAK 26",
     quote:
@@ -858,7 +858,7 @@ const communityPosts = [
     event: "SEDEC 2026 and Nexus Expo 2026",
     host: "Supported by KamuYZ",
     date: "Dec 2026",
-    role: "In the room",
+    role: "Speaker",
     img: "/img/community/sedec-0.jpg",
     imgAlt: "Murat Aslan next to an underwater drone at SEDEC 2026",
     quote:
@@ -875,7 +875,7 @@ const communityPosts = [
     event: "Codex Community Meetup Ankara",
     host: "Berat Kjamili, Garaj X TEKMER",
     date: "Nov 2026",
-    role: "In the room",
+    role: "Speaker",
     img: "/img/community/codex-meetup-0.jpg",
     imgAlt: "Opening of the Codex Community Meetup in Ankara",
     quote:
@@ -909,7 +909,7 @@ const communityPosts = [
     event: "Ankara Data Community #5",
     host: "Ankara Data Community, Ankara Üniversitesi Tekmer",
     date: "Nov 19, 2026",
-    role: "In the room",
+    role: "Speaker",
     img: "/img/community/data-community-5-0.jpg",
     imgAlt: "Murat Aslan at Ankara Data Community #5",
     quote:
@@ -926,7 +926,7 @@ const communityPosts = [
     event: "KentselZeka: Urban Intelligence Summit",
     host: "KamuYZ, HANE, Bilkent TEKMER",
     date: "Nov 2026",
-    role: "In the room",
+    role: "Speaker",
     img: "/img/community/kentselzeka-0.jpg",
     imgAlt: "Group photo at the KentselZeka summit in Ankara",
     quote:
