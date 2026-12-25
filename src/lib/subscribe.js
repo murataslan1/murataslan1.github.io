@@ -2,8 +2,8 @@ import { contactConfig } from "../content_option";
 
 export const subscribe = async (email, source) => {
   if (!contactConfig.NEWSLETTER_URL) {
-    const subject = encodeURIComponent("Subscribe me to Open Source Weekly");
-    const body = encodeURIComponent(`Please add ${email} to Open Source Weekly.`);
+    const subject = encodeURIComponent("Subscribe me to Field Notes");
+    const body = encodeURIComponent(`Please add ${email} to Field Notes.`);
     window.location.href = `mailto:${contactConfig.YOUR_EMAIL}?subject=${subject}&body=${body}`;
     return "mailto";
   }

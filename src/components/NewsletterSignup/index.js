@@ -23,8 +23,8 @@ export const NewsletterSignup = ({ source }) => {
   return (
     <FadeInUp className="nl-signup glass-card">
       <div className="nl-signup__text">
-        <span className="section-title">Open Source Weekly</span>
-        <h2 className="nl-signup__title">One email a week from the field</h2>
+        <span className="section-title">Field Notes</span>
+        <h2 className="nl-signup__title">Notes from the field, in your inbox</h2>
         <p className="nl-signup__body">
           What I merged, what broke, and what I learned in the room at Ankara's
           AI and developer events. Free, no spam, unsubscribe anytime.{" "}

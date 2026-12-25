@@ -62,18 +62,17 @@ export const Newsletter = () => {
   return (
     <section className="newsletter-page">
       <Seo
-        title="Open Source Weekly Newsletter"
-        description="Weekly open source contributions, tech insights, and developer stories from Murat Aslan."
+        title="Field Notes Newsletter"
+        description="Field Notes by Murat Aslan. What I'm building with AI agents, what broke, and what I learned in the room. Short, practical and free."
       />
 
       <div className="newsletter-container">
         <FadeInUp className="newsletter-card">
           <div className="newsletter-left">
-            <h1 className="newsletter-title">Open Source Weekly</h1>
+            <h1 className="newsletter-title">Field Notes</h1>
             <p className="newsletter-desc">
-              Get weekly insights on open source contributions, developer tools,
-              and tech stories — and get instant access to curated{" "}
-              <strong>developer resources & guides</strong>.
+              What I'm building with AI agents, what broke, and what I learned in
+              the room. Short, practical and free.
             </p>
             <h2 className="newsletter-cta-text">Subscribe to get it free</h2>
 
@@ -116,10 +115,10 @@ export const Newsletter = () => {
                 {formData.loading ? (
                   <>
                     <span className="nl-spinner"></span>
-                    SUBSCRIBING...
+                    Subscribing...
                   </>
                 ) : (
-                  "GET INSTANT ACCESS"
+                  "Subscribe free"
                 )}
               </motion.button>
             </form>
@@ -131,11 +130,10 @@ export const Newsletter = () => {
           <FadeInUp delay={0.2} className="newsletter-right">
             <div className="newsletter-hero">
               <div className="newsletter-hero__header">
-                <span className="newsletter-hero__icon">🚀</span>
-                <h3 className="newsletter-hero__title">Open Source Weekly</h3>
+                <h3 className="newsletter-hero__title">Field Notes by Murat Aslan</h3>
               </div>
               <p className="newsletter-hero__subtitle">
-                Contributions & Insights
+                AI agents, open source, community
               </p>
               <div className="newsletter-hero__grid">
                 {projects.map((p) => (
