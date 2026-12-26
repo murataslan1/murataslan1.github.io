@@ -624,7 +624,7 @@ const opensourceContributions = [
   { project: "context-mode", stars: "34k", prs: 10, merged: 1, status: "✅ Merged" },
   { project: "Milvus", stars: "47k", prs: 6, status: "🔄 Open" },
   { project: "Traefik", stars: "65k", prs: 6, merged: 3, status: "✅ 3 Merged" },
-  { project: "T3Code", stars: "52k", prs: 6, merged: 1, status: "✅ Merged" },
+  { project: "T3Code", stars: "112k", prs: 6, merged: 1, featured: true, status: "✅ Merged" },
   { project: "SigNoz", stars: "33k", prs: 5, status: "🔄 Open" },
   { project: "Nuclei Templates", stars: "13k", prs: 5, merged: 4, status: "✅ 4 Merged" },
   { project: "CX Linux", stars: "—", prs: 5, merged: 1, status: "✅ Merged" },

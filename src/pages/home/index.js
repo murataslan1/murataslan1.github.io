@@ -201,7 +201,7 @@ const achievements = [
 const mergedContributions = opensourceContributions
   .filter((item) => item.merged)
   .sort((a, b) => b.merged - a.merged)
-  .slice(0, 6);
+  .filter((item, idx) => idx < 6 || item.featured);
 
 const caseStudies = dataportfolio.filter((item) => item.caseStudy);
 
